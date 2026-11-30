@@ -3246,8 +3246,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 160.92,
     "score": 8.6,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 152.52,
+    "afkast_30d": -5.22
   },
   {
     "id": 326,
@@ -3256,8 +3256,8 @@
     "anbefaling": "HOLD",
     "pris_koeb": 1157.88,
     "score": 8.2,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 1162.81,
+    "afkast_30d": 0.43
   },
   {
     "id": 327,
@@ -3266,8 +3266,8 @@
     "anbefaling": "HOLD",
     "pris_koeb": 339.91,
     "score": 8.1,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 290.33,
+    "afkast_30d": -14.59
   },
   {
     "id": 328,
@@ -3276,8 +3276,8 @@
     "anbefaling": "HOLD",
     "pris_koeb": 451.83,
     "score": 7.8,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 464.29,
+    "afkast_30d": 2.76
   },
   {
     "id": 329,
@@ -3286,8 +3286,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 635.7,
     "score": 9.0,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 659.83,
+    "afkast_30d": 3.8
   },
   {
     "id": 330,
@@ -3296,8 +3296,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 165.61,
     "score": 9.0,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 173.95,
+    "afkast_30d": 5.04
   },
   {
     "id": 331,
@@ -3306,8 +3306,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 1373.7,
     "score": 8.8,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 1380.88,
+    "afkast_30d": 0.52
   },
   {
     "id": 332,
@@ -3316,8 +3316,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 530.14,
     "score": 8.2,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 490.59,
+    "afkast_30d": -7.46
   },
   {
     "id": 333,
@@ -3326,8 +3326,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 177.36,
     "score": 8.2,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 189.22,
+    "afkast_30d": 6.69
   },
   {
     "id": 334,
