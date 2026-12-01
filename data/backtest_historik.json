@@ -3858,5 +3858,55 @@
     "score": 7.9,
     "pris_30d": null,
     "afkast_30d": null
+  },
+  {
+    "id": 387,
+    "ticker": "V",
+    "dato": "2026-12-01",
+    "anbefaling": "KØB",
+    "pris_koeb": 424.97,
+    "score": 9.1,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 388,
+    "ticker": "MA",
+    "dato": "2026-12-01",
+    "anbefaling": "KØB",
+    "pris_koeb": 661.42,
+    "score": 8.9,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 389,
+    "ticker": "REGN",
+    "dato": "2026-12-01",
+    "anbefaling": "KØB",
+    "pris_koeb": 977.83,
+    "score": 8.7,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 390,
+    "ticker": "MMM",
+    "dato": "2026-12-01",
+    "anbefaling": "KØB",
+    "pris_koeb": 190.81,
+    "score": 8.7,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 391,
+    "ticker": "TGT",
+    "dato": "2026-12-01",
+    "anbefaling": "KØB",
+    "pris_koeb": 171.28,
+    "score": 8.5,
+    "pris_30d": null,
+    "afkast_30d": null
   }
 ]
