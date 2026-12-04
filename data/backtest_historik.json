@@ -3406,8 +3406,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 1161.32,
     "score": 8.6,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 1158.36,
+    "afkast_30d": -0.25
   },
   {
     "id": 342,
@@ -3416,8 +3416,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 698.34,
     "score": 8.6,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 694.51,
+    "afkast_30d": -0.55
   },
   {
     "id": 343,
@@ -3906,6 +3906,56 @@
     "anbefaling": "KØB",
     "pris_koeb": 171.28,
     "score": 8.5,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 392,
+    "ticker": "DIS",
+    "dato": "2026-12-04",
+    "anbefaling": "KØB",
+    "pris_koeb": 129.95,
+    "score": 8.5,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 393,
+    "ticker": "AMGN",
+    "dato": "2026-12-04",
+    "anbefaling": "KØB",
+    "pris_koeb": 477.52,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 394,
+    "ticker": "COST",
+    "dato": "2026-12-04",
+    "anbefaling": "KØB",
+    "pris_koeb": 1095.26,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 395,
+    "ticker": "HON",
+    "dato": "2026-12-04",
+    "anbefaling": "KØB",
+    "pris_koeb": 237.32,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 396,
+    "ticker": "V",
+    "dato": "2026-12-04",
+    "anbefaling": "HOLD",
+    "pris_koeb": 430.33,
+    "score": 9.1,
     "pris_30d": null,
     "afkast_30d": null
   }
