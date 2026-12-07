@@ -3426,8 +3426,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 30.79,
     "score": 8.8,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 28.86,
+    "afkast_30d": -6.27
   },
   {
     "id": 344,
@@ -3436,8 +3436,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 167.57,
     "score": 8.5,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 172.68,
+    "afkast_30d": 3.05
   },
   {
     "id": 345,
@@ -3446,8 +3446,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 187.77,
     "score": 8.5,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 191.1,
+    "afkast_30d": 1.77
   },
   {
     "id": 346,
@@ -3456,8 +3456,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 63.13,
     "score": 8.4,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 64.88,
+    "afkast_30d": 2.77
   },
   {
     "id": 347,
@@ -3466,8 +3466,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 157.95,
     "score": 8.4,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 177.39,
+    "afkast_30d": 12.31
   },
   {
     "id": 348,
@@ -3956,6 +3956,36 @@
     "anbefaling": "HOLD",
     "pris_koeb": 430.33,
     "score": 9.1,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 397,
+    "ticker": "REGN",
+    "dato": "2026-12-07",
+    "anbefaling": "KØB",
+    "pris_koeb": 1026.87,
+    "score": 9.0,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 398,
+    "ticker": "MMM",
+    "dato": "2026-12-07",
+    "anbefaling": "KØB",
+    "pris_koeb": 191.04,
+    "score": 8.9,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 399,
+    "ticker": "CVX",
+    "dato": "2026-12-07",
+    "anbefaling": "KØB",
+    "pris_koeb": 213.4,
+    "score": 8.6,
     "pris_30d": null,
     "afkast_30d": null
   }
