@@ -4018,5 +4018,45 @@
     "score": 8.3,
     "pris_30d": null,
     "afkast_30d": null
+  },
+  {
+    "id": 403,
+    "ticker": "META",
+    "dato": "2026-12-08",
+    "anbefaling": "KØB",
+    "pris_koeb": 664.75,
+    "score": 8.5,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 404,
+    "ticker": "RTX",
+    "dato": "2026-12-08",
+    "anbefaling": "KØB",
+    "pris_koeb": 203.54,
+    "score": 8.3,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 405,
+    "ticker": "MA",
+    "dato": "2026-12-08",
+    "anbefaling": "KØB",
+    "pris_koeb": 675.34,
+    "score": 8.1,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 406,
+    "ticker": "BMY",
+    "dato": "2026-12-08",
+    "anbefaling": "KØB",
+    "pris_koeb": 64.25,
+    "score": 8.1,
+    "pris_30d": null,
+    "afkast_30d": null
   }
 ]
