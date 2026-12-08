@@ -140,6 +140,13 @@ jobs:
           cash_dkk    = saldi["nordnet_dkk"]
           cash_endavu = saldi["endavu_dkk"]
 
+          # Central markedsforhold-vurdering (VIX + SP500-trend) — samme
+          # grænser som conviction-filteret i koer_dyb_analyse bruger, så
+          # Discord-beskeden aldrig kan vise noget det filter reelt blokerede.
+          markedsforhold = engine.vurder_markedsforhold(makro)
+          position_faktor = markedsforhold["position_faktor"]
+          markeds_advarsel = engine.hent_markeds_advarsel()
+
           farve = 0x4ade80 if "Optrend" in sp else 0xf87171
 
           # Makro linje
@@ -169,7 +176,8 @@ jobs:
               target = s["target"] if s["target"] is not None else "?"
 
               er_dansk = ticker.endswith(".CO")
-              pos = engine.beregn_position(score, cash_dkk, cash_usd, er_dansk=er_dansk)
+              pos = engine.beregn_position(score, cash_dkk, cash_usd, er_dansk=er_dansk,
+                                            circuit_faktor=position_faktor)
               beloeb_dkk = pos["beloeb"] if pos["valuta"] == "DKK" else round(pos["beloeb"] * engine.hent_usd_dkk_kurs())
 
               gebyr = engine.beregn_handelsgebyr(ticker, beloeb_dkk, cash_dkk, cash_usd, cash_endavu)
@@ -205,6 +213,8 @@ jobs:
               dele.append("**📈 KØB I DAG** · svar med `købt 1`, `købt 2` eller `købt 3` (evt. + pris) for at registrere en handel")
               dele.append("")
               dele.append("\n\n".join(koeb_linjer))
+          elif markeds_advarsel:
+              dele.append(markeds_advarsel)
           else:
               dele.append("**📭 Ingen signaler i dag**")
 
