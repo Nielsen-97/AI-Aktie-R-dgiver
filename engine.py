@@ -441,6 +441,58 @@ def anvend_makro_justering(score, makro):
         return score
     return round(max(1.0, min(10.0, score + makro.get("justering", 0))), 1)
 
+def vurder_markedsforhold(makro):
+    """
+    Central risikovurdering af de nuværende markedsforhold (VIX + SP500-trend)
+    — single source of truth, så conviction-filteret, Discord-visningen,
+    sektor-rotationen og position-størrelsen ikke kan komme til at bruge
+    forskellige grænser for den samme risiko.
+
+    Regler (eksplicit bedt om af brugeren):
+      - VIX > 20 OG SP500 i nedtrend → blokér ALLE købssignaler.
+      - SP500 i nedtrend (og VIX <= 20) → min. kombineret score 8.5.
+      - VIX 18-20 → min. kombineret score 8.0. Samme grænse bruges
+        defensivt for VIX > 20 uden nedtrend, da høj volatilitet alene
+        også er en risikofaktor selvom brugeren ikke nævnte den kombination
+        eksplicit — bedre at være for forsigtig end at mangle et tilfælde.
+      - Roligt marked (VIX < 18, ingen nedtrend) → normal grænse 7.5.
+
+    Position-faktoren bruges som circuit_faktor-multiplikator i
+    beregn_position() ved siden af den eksisterende handelsbaserede
+    cirkelbryder — de to formål er forskellige (markedsrisiko vs. egen
+    track record) men børnepasser begge positionsstørrelsen nedad, aldrig op.
+    """
+    makro = makro or {}
+    vix = float(makro.get("vix", 0) or 0)
+    nedtrend = makro.get("sp_status") == "Nedtrend"
+
+    blokeret = vix > 20 and nedtrend
+
+    if blokeret:
+        min_score = None
+    elif nedtrend:
+        min_score = 8.5
+    elif vix >= 18:
+        min_score = 8.0
+    else:
+        min_score = 7.5
+
+    if vix > 20:
+        position_faktor = 0.5
+    elif vix >= 18:
+        position_faktor = 0.75
+    else:
+        position_faktor = 1.0
+
+    return {
+        "blokeret":        blokeret,
+        "min_score":       min_score,
+        "position_faktor": position_faktor,
+        "nedtrend":        nedtrend,
+        "vix":             vix,
+        "sp_status":       makro.get("sp_status", "?"),
+    }
+
 GRAENSER = {"staerkt_koeb": 8.5, "koeb": 7.0, "hold": 5.0, "undgaa": 3.5}
 
 def score_til_tekst(score, makro=None):
@@ -1388,6 +1440,14 @@ def analyser_med_llama(tekst, ticker, screener_data=None):
             "6. TARGET PRIS = realistisk kursmål baseret på fundamental fair value\n"
             "7. Vær KRITISK — det er bedre at sige HOLD end at give falsk KØB-signal\n"
             "8. Skriv INTET andet end de 10 linjer i formatet\n"
+            "9. RISIKO-TJEK — undersøg specifikt om der er tegn på: en aktiv "
+            "DOJ/SEC-undersøgelse eller anden myndighedsundersøgelse, en CEO/"
+            "topchef der er afgået eller fyret inden for de seneste 30 dage, "
+            "en større produkt-tilbagekaldelse (recall), eller anden væsentlig "
+            "negativ nyhed om selskabet. Hvis EN AF DISSE er til stede, SKAL "
+            "SCORE sættes til MAKSIMALT 6.0 — uanset hvor stærke fundamentals "
+            "eller teknik ser ud — og den konkrete risiko skal nævnes i "
+            "ADVARSEL-feltet, ikke bare i NEGATIVE FAKTORER.\n"
         )
 
         gemini = genai_client.Client(api_key=GEMINI_API_KEY)
@@ -1699,6 +1759,7 @@ def hent_stop_loss_cooldown(dage=30):
 SEKTOR_ETF = {
     "Tech": "XLK", "Finans": "XLF", "Sundhed": "XLV", "Forbrug": "XLY",
     "Energi": "XLE", "Industri": "XLI", "Kommunikation": "XLC",
+    "StabiltForbrug": "XLP",
 }
 
 def hent_sektor_rotation():
@@ -1754,7 +1815,8 @@ def koer_screener(hurtig=True):
     log(f"Cirkelbryder: {circuit_besked}")
 
     sektorer = (["Tech", "Finans", "Sundhed", "Dansk"] if hurtig
-                else ["Tech", "Finans", "Sundhed", "Forbrug", "Energi", "Industri", "Kommunikation", "Dansk"])
+                else ["Tech", "Finans", "Sundhed", "Forbrug", "Energi", "Industri",
+                      "Kommunikation", "StabiltForbrug", "Dansk"])
 
     univers = {
         "Tech":          ["AAPL","MSFT","NVDA","GOOGL","META","AMD","INTC","CRM","ADBE","ORCL",
@@ -1765,6 +1827,11 @@ def koer_screener(hurtig=True):
         "Energi":        ["XOM","CVX","COP","EOG","SLB","PSX"],
         "Industri":      ["CAT","HON","RTX","LMT","UPS","DE","GE","MMM"],
         "Kommunikation": ["NFLX","DIS","CMCSA","T","TMUS","GOOGL","META"],
+        # Ægte defensive forbrugsvarer ("Consumer Staples") — holdt separat fra
+        # "Forbrug" (som er Consumer Discretionary og indeholder fx TSLA/AMZN).
+        # Uden denne opdeling ville downtrend-bonussen i item 3 nedenfor
+        # fejlagtigt gøre Tesla "defensiv" i et dårligt marked.
+        "StabiltForbrug": ["KO","PG","WMT","PEP","CL","MDLZ","KMB","MO"],
         "Dansk":         ["NOVO-B.CO","MAERSK-B.CO","DSV.CO","PNDORA.CO","COLO-B.CO","TRYG.CO"],
     }
 
@@ -1808,6 +1875,17 @@ def koer_screener(hurtig=True):
 
         # ── Sektor-rotation: bonus/straf ud fra hvor sektoren ligger ──
         samlet = round(max(1.0, min(10.0, samlet + sektor_rot.get("bonus", {}).get(sektor, 0.0))), 1)
+
+        # ── Downtrend-forsvar: roter mod defensive sektorer når SP500 er i
+        # nedtrend — Sundhed/Energi/StabiltForbrug (ægte Consumer Staples,
+        # IKKE "Forbrug" som også indeholder TSLA/AMZN) får bonus, Tech/
+        # Finans straffes, så systemet naturligt favoriserer sikrere sektorer
+        # i et dårligt marked ──
+        if (makro or {}).get("sp_status") == "Nedtrend":
+            if sektor in ("Sundhed", "Energi", "StabiltForbrug"):
+                samlet = round(min(10.0, samlet + 0.3), 1)
+            elif sektor in ("Tech", "Finans"):
+                samlet = round(max(1.0, samlet - 0.3), 1)
 
         # ── ML-model: log features til fremtidig træning + bland score ind
         # hvis en trænet model allerede findes (kræver ML_MIN_TRAENINGS_EKSEMPLER) ──
@@ -1883,6 +1961,15 @@ def koer_dyb_analyse(kandidater, makro=None):
     if not kandidater:
         return []
 
+    markedsforhold = vurder_markedsforhold(makro)
+    if markedsforhold["blokeret"]:
+        log(f"Markedsforhold BLOKERET: VIX={markedsforhold['vix']:.1f}, {markedsforhold['sp_status']} "
+            f"— springer dyb analyse helt over, ingen købssignaler i dag")
+        return []
+    min_score = markedsforhold["min_score"]
+    log(f"Markedsforhold: VIX={markedsforhold['vix']:.1f}, {markedsforhold['sp_status']} "
+        f"→ min. score for dyb analyse/Discord sat til {min_score}")
+
     # ── Anti-repetitions filter: hent hvad vi anbefalte de sidste 5 dage ──
     historik = _safe_json_load(BACKTEST_HISTORIK_FILE) or []
     graense_dato = (datetime.now() - timedelta(days=5)).strftime("%Y-%m-%d")
@@ -1924,8 +2011,8 @@ def koer_dyb_analyse(kandidater, makro=None):
         ticker = r["ticker"]
         gange_anbefalet = antal_anbefalinger.get(ticker, 0)
 
-        # Strammere krav end før
-        if f < 6.5 or t < 6.0 or r["samlet"] < 7.5:
+        # Strammere krav end før — min_score skærpes dynamisk af markedsforhold
+        if f < 6.5 or t < 6.0 or r["samlet"] < min_score:
             continue
 
         # Hård trend-/momentum-/earnings-/cooldown-diskvalifikation (defensivt —
@@ -1997,11 +2084,12 @@ def koer_dyb_analyse(kandidater, makro=None):
         komb = round(max(1.0, komb - gange * 1.0), 1)
 
         # Slutfilter: makro-justering og repetitionsstraf kan trække den
-        # endelige kombinerede score under 7.5 selvom samlet var over ved
-        # optag — uden dette tjek slap svagere signaler (fx PFE 7.0, T 6.9)
-        # igennem til Discord som om de var stærke købssignaler.
-        if komb < 7.5:
-            log(f"  {r['ticker']}: kombineret {komb} < 7.5 efter justering — springes over")
+        # endelige kombinerede score under min_score selvom samlet var over
+        # ved optag — uden dette tjek slap svagere signaler (fx PFE 7.0,
+        # T 6.9) igennem til Discord som om de var stærke købssignaler.
+        # min_score er den samme dynamiske markedsforhold-grænse som ovenfor.
+        if komb < min_score:
+            log(f"  {r['ticker']}: kombineret {komb} < {min_score} efter justering — springes over")
             continue
 
         log(f"  {r['ticker']}: screener={r['samlet']} Groq={llama_s} kombineret={komb} (anbefalet {gange}x)")
@@ -2487,7 +2575,9 @@ def byg_ordre_forslag(index, pris_override=None):
         return {"ok": False, "fejl": f"Ingen gyldig pris for {ticker} — angiv pris manuelt ('købt {index} <pris>')"}
 
     saldi = hent_cash_saldi()
-    pos = beregn_position(signal["score"], saldi["nordnet_dkk"], saldi["etoro_usd"], er_dansk=er_dansk)
+    markedsforhold = vurder_markedsforhold(hent_makro_data())
+    pos = beregn_position(signal["score"], saldi["nordnet_dkk"], saldi["etoro_usd"], er_dansk=er_dansk,
+                           circuit_faktor=markedsforhold["position_faktor"])
     beloeb_dkk = pos["beloeb"] if pos["valuta"] == "DKK" else round(pos["beloeb"] * hent_usd_dkk_kurs())
     gebyr = beregn_handelsgebyr(ticker, beloeb_dkk, saldi["nordnet_dkk"], saldi["etoro_usd"], saldi["endavu_dkk"])
 
@@ -2510,7 +2600,8 @@ def byg_ordre_forslag(index, pris_override=None):
     nordnet_alternativ = None
     if saldi["etoro_usd"] < 50:
         pos_nordnet = beregn_position(signal["score"], saldi["nordnet_dkk"], saldi["etoro_usd"],
-                                       er_dansk=er_dansk, platform_pref="nordnet")
+                                       er_dansk=er_dansk, platform_pref="nordnet",
+                                       circuit_faktor=markedsforhold["position_faktor"])
         gebyr_nordnet = beregn_handelsgebyr(ticker, pos_nordnet["beloeb"], saldi["nordnet_dkk"],
                                              saldi["etoro_usd"], saldi["endavu_dkk"])
         nordnet_omkostning = gebyr_nordnet["alle_omkostninger"].get("Nordnet")
@@ -2568,7 +2659,24 @@ def udfoer_etoro_koeb(forslag):
 # ════════════════════════════════════════════════════════════
 # DISCORD "KØBT X" SVAR
 # ════════════════════════════════════════════════════════════
-DISCORD_MIN_SCORE = 7.5
+DISCORD_MIN_SCORE = 7.5  # roligt-marked-baseline — vurder_markedsforhold() skærper denne dynamisk
+
+def hent_markeds_advarsel():
+    """
+    Returnerer en Discord-klar advarselstekst hvis markedsforholdene
+    blokerer alle købssignaler (VIX > 20 OG SP500 i nedtrend), ellers None.
+    Bruges af daily_brief.yml til at vise den røde markeds-advarsel i stedet
+    for "ingen signaler i dag", når det reelt er markedsforhold der blokerer
+    og ikke bare mangel på gode kandidater.
+    """
+    makro = hent_makro_data()
+    mf = vurder_markedsforhold(makro)
+    if not mf["blokeret"]:
+        return None
+    return (
+        f"🔴 Markedet er ustabilt (VIX {mf['vix']:.1f}, {mf['sp_status']}) — "
+        f"ingen handler i dag. Venter på bedre betingelser."
+    )
 
 def hent_discord_signaler():
     """
@@ -2577,7 +2685,18 @@ def hent_discord_signaler():
     daily_brief-beskeden og 'købt X'-svarshåndteringen kalder denne, så et
     tal i Discord altid matcher samme aktie begge steder, selv hvis
     filtrering/rækkefølge ændres senere.
+
+    Min.-score skærpes dynamisk af vurder_markedsforhold() (samme grænser
+    som conviction-filteret i koer_dyb_analyse) — hentes her igen frisk fra
+    makro_seneste.json, så et sent VIX-spike samme dag stadig blokerer
+    Discord-visningen selvom brief-filen blev genereret tidligere.
     """
+    makro = hent_makro_data()
+    mf = vurder_markedsforhold(makro)
+    if mf["blokeret"]:
+        return []
+    min_score = mf["min_score"]
+
     brief = _safe_json_load(BRIEF_FILE) or {}
     kands = brief.get("top_kandidater", [])
 
@@ -2585,7 +2704,7 @@ def hent_discord_signaler():
     unikke = []
     for r in kands:
         score = float(r.get("kombineret", r.get("screener", 0)) or 0)
-        if score < DISCORD_MIN_SCORE:
+        if score < min_score:
             continue
         ticker = r.get("ticker")
         if ticker and ticker not in sete_tickers:
@@ -2635,7 +2754,8 @@ def registrer_koeb_fra_discord_signal(index, pris_override=None):
     cash_usd    = saldi["etoro_usd"]
     cash_endavu = saldi["endavu_dkk"]
 
-    pos = beregn_position(signal["score"], cash_dkk, cash_usd, er_dansk=er_dansk)
+    pos = beregn_position(signal["score"], cash_dkk, cash_usd, er_dansk=er_dansk,
+                           circuit_faktor=vurder_markedsforhold(hent_makro_data())["position_faktor"])
     beloeb_dkk = pos["beloeb"] if pos["valuta"] == "DKK" else round(pos["beloeb"] * hent_usd_dkk_kurs())
     gebyr = beregn_handelsgebyr(ticker, beloeb_dkk, cash_dkk, cash_usd, cash_endavu)
 
