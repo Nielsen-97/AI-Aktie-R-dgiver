@@ -2335,6 +2335,56 @@ def hent_backtest_data():
     return _safe_json_load(BACKTEST_FILE)
 
 # ════════════════════════════════════════════════════════════
+# UGENTLIG OPSUMMERING
+# ════════════════════════════════════════════════════════════
+def hent_ugentlig_opsummering(dage=7):
+    """
+    Opsummerer KØB-signaler fra de seneste `dage` dage: hvilken vej hver
+    aktie er gået siden anbefalingen, hit-rate (andel i plus lige nu), og
+    bedste/værste signal. Bruger backtest_historik.json (samme fil som
+    koer_backtest()) som datakilde og en frisk kurs via hent_kurs() — IKKE
+    de 30-dages backtest-felter, da en uges-gammelt signal typisk ikke har
+    nået sin pris_30d/afkast_30d endnu.
+    """
+    historik = _safe_json_load(BACKTEST_HISTORIK_FILE) or []
+    graense_dato = (datetime.now() - timedelta(days=dage)).strftime("%Y-%m-%d")
+    seneste = [
+        h for h in historik
+        if h.get("dato", "") >= graense_dato and h.get("anbefaling") in ("KØB", "STÆRKT KØB")
+    ]
+
+    signaler = []
+    for h in seneste:
+        ticker = h.get("ticker")
+        pris_koeb = h.get("pris_koeb")
+        if not ticker or not pris_koeb or pris_koeb <= 0:
+            continue
+        k = hent_kurs(ticker)
+        if not k:
+            continue
+        pris_nu = k["pris"]
+        afkast_pct = round((pris_nu / pris_koeb - 1) * 100, 2)
+        signaler.append({
+            "ticker": ticker, "dato": h.get("dato", ""), "score": h.get("score"),
+            "pris_koeb": pris_koeb, "pris_nu": pris_nu, "afkast_pct": afkast_pct,
+            "retning": "op" if afkast_pct > 0 else ("ned" if afkast_pct < 0 else "flad"),
+        })
+
+    if not signaler:
+        return {"antal": 0, "hit_rate_pct": None, "bedste": None, "vaerste": None, "signaler": []}
+
+    hits = sum(1 for s in signaler if s["afkast_pct"] > 0)
+    hit_rate_pct = round(hits / len(signaler) * 100, 1)
+    bedste = max(signaler, key=lambda s: s["afkast_pct"])
+    vaerste = min(signaler, key=lambda s: s["afkast_pct"])
+    signaler.sort(key=lambda s: s["afkast_pct"], reverse=True)
+
+    return {
+        "antal": len(signaler), "hit_rate_pct": hit_rate_pct,
+        "bedste": bedste, "vaerste": vaerste, "signaler": signaler,
+    }
+
+# ════════════════════════════════════════════════════════════
 # UTILITIES
 # ════════════════════════════════════════════════════════════
 def hent_kurs(ticker):
@@ -2452,6 +2502,24 @@ def byg_ordre_forslag(index, pris_override=None):
 
     beloeb_usd = round(beloeb_dkk / gebyr["usd_dkk_kurs"], 2)
     antal = round(beloeb_usd / koebspris, 4)
+
+    # Hvis eToro-saldoen er ved at løbe tør (<$50), vis Nordnet-alternativet
+    # som info ved siden af — selve handlen udføres stadig på eToro, det er
+    # bare et praktisk vink om at det snart er tid til at overføre flere
+    # penge eller skifte platform.
+    nordnet_alternativ = None
+    if saldi["etoro_usd"] < 50:
+        pos_nordnet = beregn_position(signal["score"], saldi["nordnet_dkk"], saldi["etoro_usd"],
+                                       er_dansk=er_dansk, platform_pref="nordnet")
+        gebyr_nordnet = beregn_handelsgebyr(ticker, pos_nordnet["beloeb"], saldi["nordnet_dkk"],
+                                             saldi["etoro_usd"], saldi["endavu_dkk"])
+        nordnet_omkostning = gebyr_nordnet["alle_omkostninger"].get("Nordnet")
+        if nordnet_omkostning is not None:
+            nordnet_alternativ = {
+                "beloeb_dkk": pos_nordnet["beloeb"],
+                "gebyr_dkk": nordnet_omkostning,
+            }
+
     return {
         "ok": True, "auto_udfoerbar": True, "platform": "eToro",
         "index": index, "ticker": ticker, "antal": antal,
@@ -2459,6 +2527,7 @@ def byg_ordre_forslag(index, pris_override=None):
         "stop_loss": signal.get("stop_loss"), "target": signal.get("target"),
         "score": signal["score"], "analyse": signal.get("analyse", ""),
         "gebyr_dkk": gebyr["omkostning_dkk"],
+        "nordnet_alternativ": nordnet_alternativ,
     }
 
 def udfoer_etoro_koeb(forslag):
@@ -2639,6 +2708,7 @@ if __name__ == "__main__":
     elif cmd == "train":    train_ml_model()
     elif cmd == "reanalyser": koer_reanalyse_aktive()
     elif cmd == "backfill": backfill_ml_training_fra_git_historik()
+    elif cmd == "ugesammendrag": print(json.dumps(hent_ugentlig_opsummering(), indent=2, ensure_ascii=False, default=_json_default))
     else:
-        print("Brug: brief | screener | makro | dyb | backtest | sentiment | train | reanalyser | backfill")
+        print("Brug: brief | screener | makro | dyb | backtest | sentiment | train | reanalyser | backfill | ugesammendrag")
         print("Flag: --komplet (for fuld scanning)")

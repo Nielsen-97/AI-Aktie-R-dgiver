@@ -2,12 +2,11 @@ name: AI Aktie Rådgiver — Tjek Discord-svar
 
 on:
   schedule:
-    # Hver 5. minut på hverdage — nødvendigt for at eToro-bekræftelsesflowets
-    # 5-minutters timeout ('svar ja inden for 5 minutter') rent faktisk bliver
-    # tjekket ofte nok. GitHub Actions' cron-scheduler kan forsinkes et par
-    # minutter under belastning, så en udløbet bekræftelse kan i praksis
-    # blive annulleret lidt senere end præcis 5:00 — det er acceptabelt her,
-    # men vær opmærksom på det.
+    # Hver 5. minut på hverdage ER DEN KONFIGUREREDE hensigt, men GitHub
+    # Actions' schedule-trigger rammer i praksis dette repo langt sjældnere
+    # (bekræftet mod den faktiske run-historik: typisk hver 2-6 timer, ikke
+    # hvert 5. minut). PENDING_TIMEOUT i discord_bot_check.py er derfor sat
+    # til 120 minutter, men selv det slår ikke altid til — se docstring der.
     - cron: "*/5 * * * 1-5"
 
   workflow_dispatch: {}
