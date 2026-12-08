@@ -1,0 +1,90 @@
+name: AI Aktie Rådgiver — Ugentlig Opsummering
+
+on:
+  schedule:
+    # Søndag kl. 18:00 UTC (~19-20 dansk tid afhængig af sommertid)
+    - cron: "0 18 * * 0"
+
+  workflow_dispatch: {}
+
+jobs:
+  weekly-summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installer afhængigheder
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Send ugentlig opsummering til Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_ACTIONS: "true"
+        run: |
+          python3 << 'PYTHON'
+          import os, requests
+          import engine  # genbruger hent_ugentlig_opsummering/hent_kurs — ingen duplikeret logik
+
+          discord_url = os.getenv("DISCORD_WEBHOOK", "")
+          if not discord_url:
+              print("Ingen DISCORD_WEBHOOK — springer over")
+              exit(0)
+
+          data = engine.hent_ugentlig_opsummering(dage=7)
+
+          if data["antal"] == 0:
+              payload = {
+                  "username": "AI Aktie Rådgiver",
+                  "embeds": [{
+                      "description": "**📊 Ugentlig opsummering**\n\nIngen KØB-signaler de seneste 7 dage.",
+                      "color": 0x94a3b8,
+                  }],
+              }
+              requests.post(discord_url, json=payload, timeout=15)
+              print("Ingen signaler denne uge — sendt tom opsummering")
+              exit(0)
+
+          bedste  = data["bedste"]
+          vaerste = data["vaerste"]
+          farve   = 0x4ade80 if data["hit_rate_pct"] >= 50 else 0xf87171
+
+          linjer = [
+              f"**📊 Ugentlig opsummering** · {data['antal']} signal(er) seneste 7 dage",
+              f"Hit-rate: **{data['hit_rate_pct']:.0f}%** i plus lige nu",
+              "",
+              f"🟢 Bedste: **{bedste['ticker']}** {bedste['afkast_pct']:+.1f}% (købt {bedste['dato']})",
+              f"🔴 Værste: **{vaerste['ticker']}** {vaerste['afkast_pct']:+.1f}% (købt {vaerste['dato']})",
+              "",
+              "**Alle signaler:**",
+          ]
+          for s in data["signaler"][:15]:
+              pil = "⬆️" if s["retning"] == "op" else "⬇️" if s["retning"] == "ned" else "➡️"
+              linjer.append(f"{pil} {s['ticker']} {s['afkast_pct']:+.1f}% (score {s['score']}, købt {s['dato']})")
+
+          payload = {
+              "username": "AI Aktie Rådgiver",
+              "embeds": [{
+                  "description": "\n".join(linjer),
+                  "color": farve,
+              }],
+          }
+          r = requests.post(discord_url, json=payload, timeout=15)
+          print(f"Discord: {r.status_code} — {data['antal']} signaler, hit-rate {data['hit_rate_pct']}%")
+          PYTHON
