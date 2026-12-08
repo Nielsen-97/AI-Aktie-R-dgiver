@@ -356,6 +356,26 @@ def hent_makro():
         rente_txt = "4.30%"
         rente_advarsel = False
 
+    # ── Markedsbredde: RSP (lige-vægtet S&P500) vs. SPY (cap-vægtet) ──────
+    # Professionelle timere kigger på bredde, ikke kun indeks-niveauet — et
+    # indeks der kun stiger pga. et par mega-caps er skrøbeligt, selv hvis
+    # VIX er lav og indekset selv ser sundt ud. Bruger RSP/SPY-divergens som
+    # en billig proxy (kræver ikke alle 500 enkeltaktier). KUN til visning/
+    # observation lige nu — ikke kablet ind i noget hårdt filter endnu, da
+    # det er et nyt, uvalideret signal i dette system.
+    try:
+        rsp = yf.Ticker("RSP").history(period="2mo")
+        spy_bredde = yf.Ticker("SPY").history(period="2mo")
+        if len(rsp) >= 22 and len(spy_bredde) >= 22:
+            rsp_1m = float(rsp["Close"].iloc[-1] / rsp["Close"].iloc[-22] - 1) * 100
+            spy_1m = float(spy_bredde["Close"].iloc[-1] / spy_bredde["Close"].iloc[-22] - 1) * 100
+            bredde_diff = round(rsp_1m - spy_1m, 2)
+        else:
+            bredde_diff = None
+    except Exception:
+        bredde_diff = None
+    smal_bredde = bredde_diff is not None and bredde_diff < -3.0
+
     # ── Beregn score-justering ──────────────────────────────
     vix_status = "Roligt" if vix < 20 else "Uroligt" if vix < 30 else "PANIK"
 
@@ -381,6 +401,8 @@ def hent_makro():
         "sp_1m_afkast":  round(sp_1m, 2),
         "rente_10y":     rente_txt,
         "rente_advarsel": rente_advarsel,
+        "bredde_rsp_vs_spy_1m": bredde_diff,
+        "smal_bredde":   smal_bredde,
         "justering":     round(just, 2),
         "stop_koeb":     vix > 30,
         "forsigtig":     vix > 25,
@@ -389,7 +411,8 @@ def hent_makro():
     with open(MAKRO_FILE, "w", encoding="utf-8") as f:
         json.dump(makro, f, ensure_ascii=False, default=_json_default)
 
-    log(f"Makro OK: VIX={vix:.1f} ({vix_status}), SP500={'Optrend' if sp_trend else 'Nedtrend'} ({sp_1m:+.1f}% 1M), Rente={rente_txt}, Justering={just:+.1f}")
+    bredde_log = f", Bredde(RSP-SPY 1M)={bredde_diff:+.1f}pp{' SMAL!' if smal_bredde else ''}" if bredde_diff is not None else ""
+    log(f"Makro OK: VIX={vix:.1f} ({vix_status}), SP500={'Optrend' if sp_trend else 'Nedtrend'} ({sp_1m:+.1f}% 1M), Rente={rente_txt}, Justering={just:+.1f}{bredde_log}")
     return makro
 
 def sp_status_str(m):

@@ -152,6 +152,9 @@ jobs:
           # Makro linje
           vix_emoji = "🟢" if vix < 20 else "🟡" if vix < 27 else "🔴"
           makro_linje = f"{vix_emoji} VIX {vix:.0f} · SP500 {sp} {sp1m:+.1f}% · {dato}"
+          bredde = makro.get("bredde_rsp_vs_spy_1m")
+          if bredde is not None and makro.get("smal_bredde"):
+              makro_linje += f"\n⚠️ Smal markedsbredde (RSP vs. SPY 1M: {bredde:+.1f}pp) — rallyet bæres af få mega-caps"
 
           # Sælg-signaler og eksplicitte stop-loss-opdateringer FØRST
           sael_linjer = []
