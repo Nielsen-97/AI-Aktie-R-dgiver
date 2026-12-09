@@ -366,3 +366,80 @@ for period in ("tune", "validate"):
     a = dedup_metrics([r for r in final_v2_after if period_of(r["dato"]) == period])
     print(f"  [{period.upper():8s}] baseline: hit={b['hit_rate_pct']}% avg={b['avg_afkast_pct']}% (n={b['n']})  "
           f"-> FINAL-v2: hit={a['hit_rate_pct']}% avg={a['avg_afkast_pct']}% (n={a['n']})")
+
+# ══════════════════════════════════════════════════════════════════════
+# SPY BENCHMARK — excess return vs SPY over the matching 30-day window
+# ══════════════════════════════════════════════════════════════════════
+print()
+print("=" * 72)
+print("SPY BENCHMARK: excess return = afkast_30d - SPY's own return over")
+print("  approximately the same window")
+print("=" * 72)
+print("""
+LIMITATION (same sandbox constraint as above — no live network access):
+there is no stored SPY price series to compute an exact forward 30-calendar-
+day return from an arbitrary historical date. The proxy used here: each
+ml_training_data.json entry logs "sp_1m_afkast" = SP500's trailing return
+over the last ~22 TRADING days as of THAT date. For a recommendation made
+on date D, this script finds the ml_training_data entry nearest to
+(D + 30 calendar days) and uses ITS sp_1m_afkast as a proxy for "SPY's
+return from D to ~D+30" — valid to the extent that date's trailing-22-
+trading-day window actually starts near D. Two sources of noise this
+introduces, both disclosed rather than hidden:
+  1. 22 trading days != 30 calendar days (systematic ~1-2 day timing skew).
+  2. Nearest-date matching when no exact date exists (weekends/gaps).
+Records with no ml_training_data date within 5 days of the target are
+dropped and counted explicitly below, not silently ignored.
+""")
+
+TOLERANCE_DAYS = 5
+
+def spy_proxy_return(dato):
+    target = datetime.strptime(dato, "%Y-%m-%d") + timedelta(days=30)
+    best = None
+    best_dist = None
+    for dt_str, vals in macro_by_date.items():
+        dt = datetime.strptime(dt_str, "%Y-%m-%d")
+        dist = abs((dt - target).days)
+        if dist <= TOLERANCE_DAYS and (best_dist is None or dist < best_dist):
+            best, best_dist = vals["sp_1m_afkast"], dist
+    return best
+
+dropped_no_spy = 0
+for r in recs_sorted:
+    spy_ret = spy_proxy_return(r["dato"])
+    if spy_ret is None:
+        r["excess_vs_spy"] = None
+        dropped_no_spy += 1
+    else:
+        r["excess_vs_spy"] = round(r["afkast_30d"] - spy_ret, 2)
+
+usable = [r for r in recs_sorted if r["excess_vs_spy"] is not None]
+print(f"Records with a usable SPY-window proxy: {len(usable)} of {len(recs_sorted)} "
+      f"({dropped_no_spy} dropped, no ml_training_data date within {TOLERANCE_DAYS}d of target)")
+print()
+
+def dedup_excess_metrics(rows):
+    by_ticker = defaultdict(list)
+    for r in rows:
+        by_ticker[r["ticker"]].append(r["excess_vs_spy"])
+    per_ticker = [statistics.mean(v) for v in by_ticker.values()]
+    n = len(per_ticker)
+    if n == 0:
+        return {"n": 0, "hit_rate_pct": None, "avg_excess_pct": None}
+    hits = sum(1 for e in per_ticker if e > 0)
+    return {"n": n, "hit_rate_pct": round(hits/n*100, 1), "avg_excess_pct": round(statistics.mean(per_ticker), 2)}
+
+print(f"{'Period':10s} | {'Rules':10s} | {'n':>4} | {'hit-rate':>9} | {'avg excess vs SPY':>18}")
+print("-" * 68)
+for period_label, period_filter in [
+    ("tune",     lambda r: period_of(r["dato"]) == "tune"),
+    ("validate", lambda r: period_of(r["dato"]) == "validate"),
+    ("overall",  lambda r: period_of(r["dato"]) is not None),
+]:
+    for rules_label, rules_filter in [("without", lambda r: True), ("with", final_v2_passes)]:
+        subset = [r for r in usable if period_filter(r) and rules_filter(r)]
+        m = dedup_excess_metrics(subset)
+        hit_str = (str(m['hit_rate_pct']) + '%') if m['hit_rate_pct'] is not None else 'n/a'
+        avg_str = f"{m['avg_excess_pct']:+.2f}%" if m['avg_excess_pct'] is not None else 'n/a'
+        print(f"{period_label:10s} | {rules_label:10s} | {m['n']:>4} | {hit_str:>9} | {avg_str:>18}")

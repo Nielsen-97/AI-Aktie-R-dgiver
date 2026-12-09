@@ -2493,6 +2493,13 @@ def hent_ugentlig_opsummering(dage=7):
     koer_backtest()) som datakilde og en frisk kurs via hent_kurs() — IKKE
     de 30-dages backtest-felter, da en uges-gammelt signal typisk ikke har
     nået sin pris_30d/afkast_30d endnu.
+
+    Inkluderer excess return vs. SPY: for hvert signal hentes SPY's eget
+    afkast i nøjagtig samme periode (fra anbefalingsdatoen til nu) via én
+    fælles SPY-historik-opslag, så vi kan se om en gevinst reelt er
+    stock-picking eller bare det generelle marked der steg. Fejler blødt
+    (excess_vs_spy=None for det enkelte signal) hvis SPY-historikken eller
+    en bestemt dato ikke kan hentes, uden at vælte resten af opsummeringen.
     """
     historik = _safe_json_load(BACKTEST_HISTORIK_FILE) or []
     graense_dato = (datetime.now() - timedelta(days=dage)).strftime("%Y-%m-%d")
@@ -2500,6 +2507,28 @@ def hent_ugentlig_opsummering(dage=7):
         h for h in historik
         if h.get("dato", "") >= graense_dato and h.get("anbefaling") in ("KØB", "STÆRKT KØB")
     ]
+
+    spy_close = None
+    try:
+        h = yf.Ticker("SPY").history(period=f"{dage + 15}d")
+        if not h.empty:
+            spy_close = h["Close"]
+            if getattr(spy_close.index, "tz", None) is not None:
+                spy_close.index = spy_close.index.tz_localize(None)
+    except Exception as e:
+        log(f"Ugentlig opsummering: kunne ikke hente SPY-historik til excess-return — {e}")
+
+    def spy_afkast_siden(dato_str):
+        if spy_close is None:
+            return None
+        try:
+            dengang = spy_close.asof(pd.Timestamp(dato_str))
+            nu = spy_close.iloc[-1]
+            if dengang is None or (isinstance(dengang, float) and math.isnan(dengang)) or dengang <= 0:
+                return None
+            return round((nu / dengang - 1) * 100, 2)
+        except Exception:
+            return None
 
     signaler = []
     for h in seneste:
@@ -2512,14 +2541,18 @@ def hent_ugentlig_opsummering(dage=7):
             continue
         pris_nu = k["pris"]
         afkast_pct = round((pris_nu / pris_koeb - 1) * 100, 2)
+        spy_afkast = spy_afkast_siden(h.get("dato", ""))
+        excess_vs_spy = round(afkast_pct - spy_afkast, 2) if spy_afkast is not None else None
         signaler.append({
             "ticker": ticker, "dato": h.get("dato", ""), "score": h.get("score"),
             "pris_koeb": pris_koeb, "pris_nu": pris_nu, "afkast_pct": afkast_pct,
+            "spy_afkast_pct": spy_afkast, "excess_vs_spy": excess_vs_spy,
             "retning": "op" if afkast_pct > 0 else ("ned" if afkast_pct < 0 else "flad"),
         })
 
     if not signaler:
-        return {"antal": 0, "hit_rate_pct": None, "bedste": None, "vaerste": None, "signaler": []}
+        return {"antal": 0, "hit_rate_pct": None, "bedste": None, "vaerste": None,
+                "gns_excess_vs_spy": None, "signaler": []}
 
     hits = sum(1 for s in signaler if s["afkast_pct"] > 0)
     hit_rate_pct = round(hits / len(signaler) * 100, 1)
@@ -2527,9 +2560,13 @@ def hent_ugentlig_opsummering(dage=7):
     vaerste = min(signaler, key=lambda s: s["afkast_pct"])
     signaler.sort(key=lambda s: s["afkast_pct"], reverse=True)
 
+    excess_vals = [s["excess_vs_spy"] for s in signaler if s["excess_vs_spy"] is not None]
+    gns_excess_vs_spy = round(sum(excess_vals) / len(excess_vals), 2) if excess_vals else None
+
     return {
         "antal": len(signaler), "hit_rate_pct": hit_rate_pct,
-        "bedste": bedste, "vaerste": vaerste, "signaler": signaler,
+        "bedste": bedste, "vaerste": vaerste,
+        "gns_excess_vs_spy": gns_excess_vs_spy, "signaler": signaler,
     }
 
 # ════════════════════════════════════════════════════════════

@@ -65,18 +65,25 @@ jobs:
           vaerste = data["vaerste"]
           farve   = 0x4ade80 if data["hit_rate_pct"] >= 50 else 0xf87171
 
+          gns_excess = data.get("gns_excess_vs_spy")
+          excess_linje = f"Snit excess vs. SPY: **{gns_excess:+.1f}pp**" if gns_excess is not None else "Snit excess vs. SPY: n/a (kunne ikke hente SPY-historik)"
+
+          def excess_tekst(s):
+              e = s.get("excess_vs_spy")
+              return f" (excess {e:+.1f}pp vs. SPY)" if e is not None else ""
+
           linjer = [
               f"**📊 Ugentlig opsummering** · {data['antal']} signal(er) seneste 7 dage",
-              f"Hit-rate: **{data['hit_rate_pct']:.0f}%** i plus lige nu",
+              f"Hit-rate: **{data['hit_rate_pct']:.0f}%** i plus lige nu · {excess_linje}",
               "",
-              f"🟢 Bedste: **{bedste['ticker']}** {bedste['afkast_pct']:+.1f}% (købt {bedste['dato']})",
-              f"🔴 Værste: **{vaerste['ticker']}** {vaerste['afkast_pct']:+.1f}% (købt {vaerste['dato']})",
+              f"🟢 Bedste: **{bedste['ticker']}** {bedste['afkast_pct']:+.1f}%{excess_tekst(bedste)} (købt {bedste['dato']})",
+              f"🔴 Værste: **{vaerste['ticker']}** {vaerste['afkast_pct']:+.1f}%{excess_tekst(vaerste)} (købt {vaerste['dato']})",
               "",
               "**Alle signaler:**",
           ]
           for s in data["signaler"][:15]:
               pil = "⬆️" if s["retning"] == "op" else "⬇️" if s["retning"] == "ned" else "➡️"
-              linjer.append(f"{pil} {s['ticker']} {s['afkast_pct']:+.1f}% (score {s['score']}, købt {s['dato']})")
+              linjer.append(f"{pil} {s['ticker']} {s['afkast_pct']:+.1f}%{excess_tekst(s)} (score {s['score']}, købt {s['dato']})")
 
           payload = {
               "username": "AI Aktie Rådgiver",
