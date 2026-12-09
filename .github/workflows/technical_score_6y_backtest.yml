@@ -1,0 +1,60 @@
+name: AI Aktie Rådgiver — 6-års Teknisk Score Backtest
+
+# Manuelt triggeret kun — dette er en tung, engangs/lejlighedsvis analyse
+# (download af ~6 års daglige kurser for hele screener-universet + SPY),
+# ikke noget der skal køre på en fast tidsplan. Kræver live netværksadgang
+# til Yahoo Finance, som det interaktive sandbox-miljø denne analyse blev
+# skrevet i IKKE har (bekræftet blokeret i hele dette repos historik af
+# backtest-scripts) — derfor skal den køre her, i Actions.
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  technical-score-6y-backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90  # ~90 tickers x 6 års daglige data + point-in-time scoring er tungt
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installer afhængigheder
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Kør 6-års point-in-time backtest
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_ACTIONS: "true"
+        run: |
+          python technical_score_6y_backtest_2026-12.py 2>&1 | tee technical_score_6y_report_2026-12.txt
+
+      - name: Upload rå konsol-output som artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: technical-score-6y-report
+          path: technical_score_6y_report_2026-12.txt
+          retention-days: 90
+
+      - name: Gem rapport til repository
+        if: always()
+        run: |
+          git config user.name  "AI Aktie Bot"
+          git config user.email "bot@ai-aktie-raadgiver.dk"
+          git add technical_score_6y_report_2026-12.txt || true
+          git diff --staged --quiet || git commit -m "📊 6-års teknisk score-backtest $(date +'%Y-%m-%d %H:%M UTC')"
+          git push
