@@ -3476,8 +3476,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 422.65,
     "score": 9.6,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 439.48,
+    "afkast_30d": 3.98
   },
   {
     "id": 349,
@@ -3486,8 +3486,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 1053.56,
     "score": 8.6,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 1079.95,
+    "afkast_30d": 2.5
   },
   {
     "id": 350,
@@ -3496,8 +3496,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 928.4,
     "score": 8.6,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 905.6,
+    "afkast_30d": -2.46
   },
   {
     "id": 351,
@@ -3506,8 +3506,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 164.1,
     "score": 8.5,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 173.3,
+    "afkast_30d": 5.61
   },
   {
     "id": 352,
@@ -4055,6 +4055,46 @@
     "dato": "2026-12-08",
     "anbefaling": "KØB",
     "pris_koeb": 64.25,
+    "score": 8.1,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 407,
+    "ticker": "MO",
+    "dato": "2026-12-09",
+    "anbefaling": "KØB",
+    "pris_koeb": 78.12,
+    "score": 8.5,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 408,
+    "ticker": "CMCSA",
+    "dato": "2026-12-09",
+    "anbefaling": "KØB",
+    "pris_koeb": 27.11,
+    "score": 8.2,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 409,
+    "ticker": "KO",
+    "dato": "2026-12-09",
+    "anbefaling": "KØB",
+    "pris_koeb": 95.46,
+    "score": 8.1,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 410,
+    "ticker": "TRYG.CO",
+    "dato": "2026-12-09",
+    "anbefaling": "KØB",
+    "pris_koeb": 173.3,
     "score": 8.1,
     "pris_30d": null,
     "afkast_30d": null
