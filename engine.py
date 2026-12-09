@@ -471,13 +471,34 @@ def vurder_markedsforhold(makro):
     sektor-rotationen og position-størrelsen ikke kan komme til at bruge
     forskellige grænser for den samme risiko.
 
-    Regler (eksplicit bedt om af brugeren):
-      - VIX > 20 OG SP500 i nedtrend → blokér ALLE købssignaler.
-      - SP500 i nedtrend (og VIX <= 20) → min. kombineret score 8.5.
-      - VIX 18-20 → min. kombineret score 8.0. Samme grænse bruges
-        defensivt for VIX > 20 uden nedtrend, da høj volatilitet alene
-        også er en risikofaktor selvom brugeren ikke nævnte den kombination
-        eksplicit — bedre at være for forsigtig end at mangle et tilfælde.
+    OPDATERET efter walk-forward backtest (tunet på sep-okt 2026, valideret
+    på nov-dec 2026, se data/backtest_historik.json + data/ml_training_data.json).
+    To ændringer i forhold til den oprindelige, ikke-tunede udgave:
+
+    1. "VIX > 20 OG nedtrend → blokér ALLE signaler" er FJERNET. Den udløste
+       aldrig i tune-perioden (den kombination forekom ikke i sep-okt-data),
+       så den var reelt utestet ved tuning — og den ENE gang den udløste i
+       valideringsperioden (2026-11-03 og 2026-11-06, VIX 21.5/26.6)
+       blokerede den 6 signaler med samlet snit-afkast på +2.67% og 83%
+       hit-rate, inkl. TGT +12.3% — en reel out-of-sample fiasko. "blokeret"
+       bruger nu i stedet den eksisterende, uafhængigt begrundede
+       "stop_koeb"-grænse (VIX > 30, ægte panik — se hent_makro() og
+       score_til_tekst()). Backtesten har ingen VIX>30-dage, så dette ER
+       IKKE valideret af den — bibeholdt som et separat, eksisterende
+       sikkerhedsnet for forhold systemet aldrig har set, ikke en ny påstand.
+
+    2. Nedtrend-grænsen blev sænket fra 8.5 til 8.0 (lagt sammen med
+       VIX 18-20-tieret). Afprøvet eksplicit mod 7.5/8.0/8.5/9.0: 8.0 gav
+       BÅDE bedre tune-resultat end 8.5 (hit-rate 37.5%→43.2%, snit
+       -3.11%→-2.22%) OG nul eksklusioner i valideringsperioden (dvs.
+       validering er identisk med baseline, ikke bare "ikke værre") —
+       8.5 derimod udelukkede 3 signaler i validering hvoraf 2 var
+       vindere. 8.0 er derfor strengt bedre end 8.5 på denne data, ikke
+       et skøn.
+
+    Gældende grænser:
+      - VIX > 30 (ægte panik, ikke testet af denne backtest) → blokér ALLE.
+      - Nedtrend ELLER VIX >= 18 (op til 30) → min. kombineret score 8.0.
       - Roligt marked (VIX < 18, ingen nedtrend) → normal grænse 7.5.
 
     Position-faktoren bruges som circuit_faktor-multiplikator i
@@ -489,13 +510,11 @@ def vurder_markedsforhold(makro):
     vix = float(makro.get("vix", 0) or 0)
     nedtrend = makro.get("sp_status") == "Nedtrend"
 
-    blokeret = vix > 20 and nedtrend
+    blokeret = vix > 30  # ægte panik — se stop_koeb/score_til_tekst, ikke valideret af backtesten
 
     if blokeret:
         min_score = None
-    elif nedtrend:
-        min_score = 8.5
-    elif vix >= 18:
+    elif nedtrend or vix >= 18:
         min_score = 8.0
     else:
         min_score = 7.5
@@ -515,6 +534,17 @@ def vurder_markedsforhold(makro):
         "vix":             vix,
         "sp_status":       makro.get("sp_status", "?"),
     }
+
+# Høj-beta/høj-vækst navne der klarede sig markant dårligere end resten i
+# tune-perioden (fx PLTR/SNOW snit -15.6% i sep-okt 2026 under svage
+# markedsforhold) — valideringsperioden havde ingen af disse navne at teste
+# mod (0 forekomster), så reglen er tune-understøttet men IKKE modsagt af
+# validering, ikke bekræftet af den. Se backtest-rapporten for detaljer.
+HOEJ_BETA_VAEKST_TICKERS = {"AMD", "PLTR", "SNOW", "BKNG", "CRWD", "NOW", "PANW", "TSLA", "CMG"}
+
+def er_svagt_marked(markedsforhold):
+    """Svagt marked = VIX>=20 eller nedtrend — bruges til at udelukke høj-beta-vækstaktier."""
+    return markedsforhold["vix"] >= 20 or markedsforhold["nedtrend"]
 
 GRAENSER = {"staerkt_koeb": 8.5, "koeb": 7.0, "hold": 5.0, "undgaa": 3.5}
 
@@ -2038,6 +2068,13 @@ def koer_dyb_analyse(kandidater, makro=None):
         if f < 6.5 or t < 6.0 or r["samlet"] < min_score:
             continue
 
+        # Høj-beta/høj-vækst navne (PLTR/SNOW/AMD-type) udelukkes i svage
+        # markeder — tune-perioden i backtesten viste disse navne tabte
+        # markant mere end resten under netop disse forhold.
+        if ticker in HOEJ_BETA_VAEKST_TICKERS and er_svagt_marked(markedsforhold):
+            log(f"  {ticker}: høj-beta-vækst-navn udelukket i svagt marked (VIX={markedsforhold['vix']:.1f}, {markedsforhold['sp_status']})")
+            continue
+
         # Hård trend-/momentum-/earnings-/cooldown-diskvalifikation (defensivt —
         # filtreres normalt allerede fra i koer_screener, men tjekkes igen her)
         td = r.get("teknik_data", {})
@@ -2687,10 +2724,11 @@ DISCORD_MIN_SCORE = 7.5  # roligt-marked-baseline — vurder_markedsforhold() sk
 def hent_markeds_advarsel():
     """
     Returnerer en Discord-klar advarselstekst hvis markedsforholdene
-    blokerer alle købssignaler (VIX > 20 OG SP500 i nedtrend), ellers None.
-    Bruges af daily_brief.yml til at vise den røde markeds-advarsel i stedet
-    for "ingen signaler i dag", når det reelt er markedsforhold der blokerer
-    og ikke bare mangel på gode kandidater.
+    blokerer alle købssignaler (VIX > 30, ægte panik — se vurder_markedsforhold
+    for hvorfor grænsen efter backtesten blev ændret fra VIX>20+nedtrend),
+    ellers None. Bruges af daily_brief.yml til at vise den røde markeds-
+    advarsel i stedet for "ingen signaler i dag", når det reelt er
+    markedsforhold der blokerer og ikke bare mangel på gode kandidater.
     """
     makro = hent_makro_data()
     mf = vurder_markedsforhold(makro)
@@ -2730,6 +2768,8 @@ def hent_discord_signaler():
         if score < min_score:
             continue
         ticker = r.get("ticker")
+        if ticker in HOEJ_BETA_VAEKST_TICKERS and er_svagt_marked(mf):
+            continue
         if ticker and ticker not in sete_tickers:
             sete_tickers.add(ticker)
             unikke.append(r)
