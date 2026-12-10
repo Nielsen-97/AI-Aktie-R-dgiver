@@ -497,8 +497,14 @@ def _periode_for(sig_date):
     return "andet"
 
 
-def build_signal_records(candidate_signals):
+def build_signal_records(candidate_signals, debug_sample_periode=None, debug_sample_n=3):
+    """debug_sample_periode: midlertidig diagnostik — hvis sat til "dev" (eller "holdout"),
+    gemmes op til debug_sample_n eksempel-rækker fra den periode med RÅ benchmark-felter
+    (entry/exit-dato, IWM/SPY-priser, afledt return), så et uventet None-resultat i
+    analyze_period kan undersøges konkret i stedet for at gætte. Ændrer intet ved hvilke
+    rækker der indgår i records eller hvordan de beregnes."""
     rows = []
+    debug_samples = []
     excluded_no_mcap = 0
     excluded_outside_band = 0
     excluded_no_price = 0
@@ -547,6 +553,14 @@ def build_signal_records(candidate_signals):
         iwm_ret = (iwm_px_exit / iwm_px_entry - 1.0) if iwm_px_entry and iwm_px_exit else None
         spy_ret = (spy_px_exit / spy_px_entry - 1.0) if spy_px_entry and spy_px_exit else None
 
+        if periode == debug_sample_periode and len(debug_samples) < debug_sample_n:
+            debug_samples.append({
+                "ticker": ticker, "signal_date": sig_date, "entry_date": entry_date, "exit_date": exit_date,
+                "entry_price": entry_price, "exit_price": exit_price,
+                "iwm_px_entry": iwm_px_entry, "iwm_px_exit": iwm_px_exit, "iwm_ret": iwm_ret,
+                "spy_px_entry": spy_px_entry, "spy_px_exit": spy_px_exit, "spy_ret": spy_ret,
+            })
+
         rows.append({
             "ticker": ticker, "signal_date": sig_date, "market_cap_usd": mcap,
             "shares_source": shares_source, "entry_date": entry_date, "exit_date": exit_date,
@@ -560,6 +574,7 @@ def build_signal_records(candidate_signals):
         "excluded_outside_mcap_band": excluded_outside_band,
         "excluded_no_price_data_survivorship": excluded_no_price,
         "per_periode_diagnostik": per_periode,
+        "debug_samples": debug_samples,
     }
 
 
@@ -647,13 +662,27 @@ def main():
           f"(inkl. benchmarks)...")
     prefetch_tickers(pairs)
 
+    # MIDLERTIDIG DIAGNOSTIK — tilføjet fordi den fjerde rigtige kørsel viste 0 brugbare
+    # benchmark-sammenligninger for UDVIKLINGSPERIODEN, selvom 242/375 signaler havde fuld
+    # markedsværdi+kursdata. Viser om IWM/SPY's eget kursdata overhovedet dækker perioden,
+    # i stedet for at gætte på årsagen. Ændrer intet ved beregningerne.
+    for bm in ("IWM", "SPY"):
+        h = _price_cache.get(bm)
+        if h is None:
+            print(f"BENCHMARK-DIAGNOSTIK: {bm} kurshistorik er None (hentning fejlede helt)")
+        else:
+            print(f"BENCHMARK-DIAGNOSTIK: {bm} kurshistorik dækker {h.index.min()} -> {h.index.max()} "
+                  f"({len(h)} rækker)")
+
     alle_resultater = {}
     for variant_navn, params in VARIANTS.items():
         print(f"\n{'='*90}\nVARIANT {variant_navn}: >= {params['min_insiders']} insidere / {params['window_days']} dage\n{'='*90}")
         candidates = candidates_by_variant[variant_navn]
         print(f"Kandidat-klynger (før markedsværdi-filter): {len(candidates)}")
 
-        records, exclusions = build_signal_records(candidates)
+        records, exclusions = build_signal_records(candidates, debug_sample_periode="dev")
+        for s in exclusions["debug_samples"]:
+            print(f"  DEBUG-EKSEMPEL (dev): {s}")
         print(f"Udeladt — ingen point-in-time markedsværdi kunne fastlægges: {exclusions['excluded_no_market_cap']}")
         print(f"Udeladt — markedsværdi uden for $100M-$2B-bånd: {exclusions['excluded_outside_mcap_band']}")
         print(f"Udeladt — INTET kursdata (OVERLEVELSESBIAS, resultatet er for optimistisk i dette omfang): "
