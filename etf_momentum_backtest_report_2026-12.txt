@@ -1,0 +1,254 @@
+Henter 15 års historik for 26 ETF'er + SPY (fuldt univers)...
+[1/27] henter DBC...
+[2/27] henter EEM...
+[3/27] henter EFA...
+[4/27] henter EWG...
+[5/27] henter EWJ...
+[6/27] henter EWZ...
+[7/27] henter FXI...
+[8/27] henter GLD...
+[9/27] henter HYG...
+[10/27] henter IEF...
+[11/27] henter INDA...
+[12/27] henter SPY...
+[13/27] henter TLT...
+[14/27] henter VGK...
+[15/27] henter VNQ...
+[16/27] henter XLB...
+[17/27] henter XLC...
+[18/27] henter XLE...
+[19/27] henter XLF...
+[20/27] henter XLI...
+[21/27] henter XLK...
+[22/27] henter XLP...
+[23/27] henter XLRE...
+[24/27] henter XLU...
+[25/27] henter XLV...
+[26/27] henter XLY...
+[27/27] henter SPY...
+Hentet: 26 af 27 (fejlede: [])
+Prispanel: 3770 handelsdage × 25 ETF'er (2011-12-12 → 2026-12-09)
+  Sen start-note: XLRE (okt. 2015) — udelukket af NaN-berettigelse før egen historik.
+  Sen start-note: XLC (jun. 2018) — udelukket af NaN-berettigelse før egen historik.
+  Sen start-note: INDA (feb. 2012) — udelukket af NaN-berettigelse før egen historik.
+
+No-lookahead selvtest...
+No-lookahead selvtest bestået.
+
+FX-OMKOSTNING: 1.0% engangs ved indbetaling — IKKE i nogen tal nedenfor (rammer strategi og SPY ens). Til skala: amortiseret over 15 år ≈ -0.067%/år.
+
+==============================================================================================
+fuld/mom_12_1/monthly
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 3.0, min 3 (n=168 perioder)
+TOP-3  n=504 (168 datoer) · snit/periode -0.509% · annualiseret excess -5.94% · t=-1.87
+       år positive: 5/15 (2022 positiv: True) · OOS-retning holder: True (H1 -0.723% → H2 -0.295%)
+       Max drawdown: strategi -25.62% vs. SPY -23.93% · Ann. volatilitet: strategi 14.15% vs. SPY 14.11%
+       pr. år: {2012: 0.048, 2013: -0.006, 2014: 0.096, 2015: -1.325, 2016: -1.021, 2017: -0.27, 2018: -1.759, 2019: -0.759, 2020: -0.694, 2021: 0.357, 2022: 1.266, 2023: -1.955, 2024: -0.511, 2025: 1.107, 2026: -1.803}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -0.639% · annualiseret -7.40% · t=-1.93
+
+==============================================================================================
+fuld/mom_12_1/monthly+overlay
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 2.7, min 1 (n=168 perioder)
+TOP-3  n=454 (168 datoer) · snit/periode -0.534% · annualiseret excess -6.22% · t=-1.87
+       år positive: 5/15 (2022 positiv: True) · OOS-retning holder: True (H1 -0.709% → H2 -0.348%)
+       Max drawdown: strategi -27.59% vs. SPY -23.93% · Ann. volatilitet: strategi 12.78% vs. SPY 14.11%
+       pr. år: {2012: 0.048, 2013: -0.006, 2014: 0.096, 2015: -1.243, 2016: -1.075, 2017: -0.27, 2018: -2.124, 2019: -0.598, 2020: -0.71, 2021: 0.357, 2022: 1.321, 2023: -1.96, 2024: -0.511, 2025: 1.415, 2026: -1.71}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -0.639% · annualiseret -7.40% · t=-1.93
+
+==============================================================================================
+fuld/mom_12_1/quarterly
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 3.0, min 3 (n=56 perioder)
+TOP-3  n=168 (56 datoer) · snit/periode -0.911% · annualiseret excess -3.59% · t=-1.17
+       år positive: 6/15 (2022 positiv: True) · OOS-retning holder: True (H1 -1.615% → H2 -0.207%)
+       Max drawdown: strategi -24.34% vs. SPY -23.93% · Ann. volatilitet: strategi 14.38% vs. SPY 14.49%
+       pr. år: {2012: -3.069, 2013: 0.457, 2014: -1.468, 2015: -2.36, 2016: -2.155, 2017: 0.369, 2018: -3.083, 2019: -3.347, 2020: -3.439, 2021: 3.526, 2022: 0.779, 2023: -2.381, 2024: 2.539, 2025: 2.164, 2026: -4.782}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -1.615% · annualiseret -6.31% · t=-1.46
+
+==============================================================================================
+fuld/mom_12_1/quarterly+overlay
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 2.7, min 1 (n=56 perioder)
+TOP-3  n=150 (56 datoer) · snit/periode -0.668% · annualiseret excess -2.65% · t=-0.84
+       år positive: 6/15 (2022 positiv: True) · OOS-retning holder: False (H1 -1.679% → H2 0.427%)
+       Max drawdown: strategi -28.52% vs. SPY -23.93% · Ann. volatilitet: strategi 13.59% vs. SPY 14.49%
+       pr. år: {2012: -3.069, 2013: 0.457, 2014: -1.468, 2015: -2.641, 2016: -2.155, 2017: 0.369, 2018: -3.953, 2019: -3.347, 2020: -4.329, 2021: 3.526, 2022: 3.087, 2023: -2.381, 2024: 2.539, 2025: 3.382, 2026: -1.419}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: False
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -1.615% · annualiseret -6.31% · t=-1.46
+
+==============================================================================================
+fuld/mom_6_1/monthly
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 3.0, min 3 (n=174 perioder)
+TOP-3  n=522 (174 datoer) · snit/periode -0.669% · annualiseret excess -7.74% · t=-2.59
+       år positive: 3/15 (2022 positiv: True) · OOS-retning holder: True (H1 -0.484% → H2 -0.854%)
+       Max drawdown: strategi -31.07% vs. SPY -23.93% · Ann. volatilitet: strategi 16.28% vs. SPY 13.9%
+       pr. år: {2012: -0.594, 2013: -1.111, 2014: 0.592, 2015: -0.768, 2016: -0.465, 2017: -0.419, 2018: -0.423, 2019: -1.235, 2020: -2.214, 2021: -0.625, 2022: 0.891, 2023: -1.177, 2024: -0.914, 2025: 0.283, 2026: -1.927}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -0.391% · annualiseret -4.59% · t=-1.35
+
+==============================================================================================
+fuld/mom_6_1/monthly+overlay
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 2.7, min 1 (n=171 perioder)
+TOP-3  n=463 (171 datoer) · snit/periode -0.556% · annualiseret excess -6.47% · t=-2.14
+       år positive: 4/15 (2022 positiv: True) · OOS-retning holder: True (H1 -0.462% → H2 -0.655%)
+       Max drawdown: strategi -24.74% vs. SPY -23.93% · Ann. volatilitet: strategi 13.28% vs. SPY 14.01%
+       pr. år: {2012: 0.971, 2013: -1.111, 2014: 0.592, 2015: -0.779, 2016: -0.423, 2017: -0.419, 2018: -0.951, 2019: -1.192, 2020: -0.844, 2021: -0.625, 2022: 0.725, 2023: -1.196, 2024: -0.914, 2025: 0.636, 2026: -1.347}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -0.391% · annualiseret -4.59% · t=-1.35
+
+==============================================================================================
+fuld/mom_6_1/quarterly
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 3.0, min 3 (n=58 perioder)
+TOP-3  n=174 (58 datoer) · snit/periode -0.924% · annualiseret excess -3.64% · t=-1.15
+       år positive: 5/15 (2022 positiv: True) · OOS-retning holder: True (H1 -1.335% → H2 -0.513%)
+       Max drawdown: strategi -20.19% vs. SPY -23.93% · Ann. volatilitet: strategi 15.52% vs. SPY 14.29%
+       pr. år: {2012: -4.324, 2013: -1.411, 2014: -2.026, 2015: -1.991, 2016: -1.575, 2017: 0.636, 2018: -1.795, 2019: -0.596, 2020: -1.472, 2021: 1.816, 2022: 1.767, 2023: -0.978, 2024: 0.719, 2025: 1.629, 2026: -6.5}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -1.637% · annualiseret -6.39% · t=-1.79
+
+==============================================================================================
+fuld/mom_6_1/quarterly+overlay
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 2.7, min 1 (n=57 perioder)
+TOP-3  n=153 (57 datoer) · snit/periode -0.720% · annualiseret excess -2.85% · t=-1.0
+       år positive: 6/15 (2022 positiv: True) · OOS-retning holder: False (H1 -1.523% → H2 0.115%)
+       Max drawdown: strategi -20.42% vs. SPY -23.93% · Ann. volatilitet: strategi 14.63% vs. SPY 14.4%
+       pr. år: {2012: -5.777, 2013: -1.411, 2014: -2.026, 2015: -4.501, 2016: -1.575, 2017: 0.636, 2018: -1.636, 2019: -0.596, 2020: -2.008, 2021: 1.816, 2022: 1.519, 2023: -0.978, 2024: 0.719, 2025: 2.039, 2026: 1.196}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: False
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -1.637% · annualiseret -6.39% · t=-1.79
+
+==============================================================================================
+begraenset/mom_12_1/monthly
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 3.0, min 3 (n=168 perioder)
+TOP-3  n=504 (168 datoer) · snit/periode -0.275% · annualiseret excess -3.25% · t=-1.23
+       år positive: 6/15 (2022 positiv: True) · OOS-retning holder: True (H1 -0.479% → H2 -0.07%)
+       Max drawdown: strategi -15.08% vs. SPY -23.93% · Ann. volatilitet: strategi 13.67% vs. SPY 14.11%
+       pr. år: {2012: 0.111, 2013: 0.0, 2014: 0.282, 2015: -0.538, 2016: -1.577, 2017: -0.151, 2018: -0.683, 2019: -0.677, 2020: -0.694, 2021: 0.091, 2022: 1.055, 2023: -0.993, 2024: 0.036, 2025: 0.946, 2026: -1.035}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -0.759% · annualiseret -8.73% · t=-3.01
+
+==============================================================================================
+begraenset/mom_12_1/monthly+overlay
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 2.7, min 1 (n=168 perioder)
+TOP-3  n=454 (168 datoer) · snit/periode -0.318% · annualiseret excess -3.75% · t=-1.36
+       år positive: 6/15 (2022 positiv: True) · OOS-retning holder: True (H1 -0.431% → H2 -0.198%)
+       Max drawdown: strategi -20.35% vs. SPY -23.93% · Ann. volatilitet: strategi 12.13% vs. SPY 14.11%
+       pr. år: {2012: 0.111, 2013: 0.0, 2014: 0.282, 2015: -0.213, 2016: -1.701, 2017: -0.151, 2018: -0.914, 2019: -0.472, 2020: -0.71, 2021: 0.091, 2022: 0.735, 2023: -1.27, 2024: 0.036, 2025: 1.08, 2026: -1.038}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -0.759% · annualiseret -8.73% · t=-3.01
+
+==============================================================================================
+begraenset/mom_12_1/quarterly
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 3.0, min 3 (n=56 perioder)
+TOP-3  n=168 (56 datoer) · snit/periode -0.899% · annualiseret excess -3.55% · t=-1.52
+       år positive: 6/15 (2022 positiv: True) · OOS-retning holder: True (H1 -1.114% → H2 -0.685%)
+       Max drawdown: strategi -24.34% vs. SPY -23.93% · Ann. volatilitet: strategi 13.78% vs. SPY 14.49%
+       pr. år: {2012: -2.398, 2013: 0.545, 2014: -1.551, 2015: -0.525, 2016: -2.13, 2017: 0.677, 2018: -2.742, 2019: -2.522, 2020: -3.439, 2021: 0.916, 2022: 0.219, 2023: -1.707, 2024: 1.694, 2025: 1.946, 2026: -4.494}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -1.673% · annualiseret -6.53% · t=-1.93
+
+==============================================================================================
+begraenset/mom_12_1/quarterly+overlay
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 2.7, min 1 (n=56 perioder)
+TOP-3  n=150 (56 datoer) · snit/periode -0.979% · annualiseret excess -3.86% · t=-1.58
+       år positive: 6/15 (2022 positiv: False) · OOS-retning holder: True (H1 -1.144% → H2 -0.8%)
+       Max drawdown: strategi -26.27% vs. SPY -23.93% · Ann. volatilitet: strategi 12.73% vs. SPY 14.49%
+       pr. år: {2012: -2.398, 2013: 0.545, 2014: -1.551, 2015: 0.074, 2016: -2.13, 2017: 0.677, 2018: -3.544, 2019: -2.522, 2020: -4.329, 2021: 0.916, 2022: -0.585, 2023: -1.707, 2024: 1.694, 2025: 2.242, 2026: -4.49}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -1.673% · annualiseret -6.53% · t=-1.93
+
+==============================================================================================
+begraenset/mom_6_1/monthly
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 3.0, min 3 (n=174 perioder)
+TOP-3  n=522 (174 datoer) · snit/periode -0.457% · annualiseret excess -5.35% · t=-2.28
+       år positive: 2/15 (2022 positiv: True) · OOS-retning holder: True (H1 -0.323% → H2 -0.59%)
+       Max drawdown: strategi -19.23% vs. SPY -23.93% · Ann. volatilitet: strategi 13.3% vs. SPY 13.9%
+       pr. år: {2012: -0.661, 2013: -0.331, 2014: 0.026, 2015: -0.4, 2016: -0.462, 2017: -0.151, 2018: -0.593, 2019: -0.674, 2020: -1.12, 2021: -0.607, 2022: 1.56, 2023: -1.075, 2024: -0.453, 2025: -0.294, 2026: -1.819}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -0.413% · annualiseret -4.84% · t=-1.8
+
+==============================================================================================
+begraenset/mom_6_1/monthly+overlay
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 2.7, min 1 (n=171 perioder)
+TOP-3  n=463 (171 datoer) · snit/periode -0.420% · annualiseret excess -4.93% · t=-2.03
+       år positive: 3/15 (2022 positiv: True) · OOS-retning holder: True (H1 -0.264% → H2 -0.585%)
+       Max drawdown: strategi -19.71% vs. SPY -23.93% · Ann. volatilitet: strategi 11.6% vs. SPY 14.01%
+       pr. år: {2012: 0.609, 2013: -0.331, 2014: 0.026, 2015: -0.375, 2016: -0.491, 2017: -0.151, 2018: -0.665, 2019: -0.681, 2020: -0.688, 2021: -0.607, 2022: 1.313, 2023: -1.048, 2024: -0.453, 2025: -0.218, 2026: -1.219}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -0.413% · annualiseret -4.84% · t=-1.8
+
+==============================================================================================
+begraenset/mom_6_1/quarterly
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 3.0, min 3 (n=58 perioder)
+TOP-3  n=174 (58 datoer) · snit/periode -0.834% · annualiseret excess -3.29% · t=-1.24
+       år positive: 5/15 (2022 positiv: True) · OOS-retning holder: True (H1 -0.39% → H2 -1.278%)
+       Max drawdown: strategi -18.86% vs. SPY -23.93% · Ann. volatilitet: strategi 14.29% vs. SPY 14.29%
+       pr. år: {2012: -3.587, 2013: 0.933, 2014: -1.532, 2015: -0.461, 2016: 0.498, 2017: 1.343, 2018: -1.61, 2019: -1.295, 2020: -1.897, 2021: -0.864, 2022: 2.128, 2023: -1.249, 2024: 0.558, 2025: -0.058, 2026: -7.858}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -1.258% · annualiseret -4.94% · t=-1.62
+
+==============================================================================================
+begraenset/mom_6_1/quarterly+overlay
+==============================================================================================
+Gns. berettigede/valgte pr. periode: 2.7, min 1 (n=57 perioder)
+TOP-3  n=153 (57 datoer) · snit/periode -0.727% · annualiseret excess -2.87% · t=-1.25
+       år positive: 5/15 (2022 positiv: True) · OOS-retning holder: True (H1 -0.541% → H2 -0.919%)
+       Max drawdown: strategi -21.45% vs. SPY -23.93% · Ann. volatilitet: strategi 13.13% vs. SPY 14.4%
+       pr. år: {2012: -5.812, 2013: 0.933, 2014: -1.532, 2015: -1.623, 2016: 0.498, 2017: 1.343, 2018: -1.758, 2019: -1.295, 2020: -2.518, 2021: -0.864, 2022: 3.356, 2023: -1.249, 2024: 0.558, 2025: -0.613, 2026: -2.176}
+       (a) excess>=2%: False · (b) år-krav: False · (c) t>=2.5: False · (d) OOS: True
+       >>> IKKE PROMISING <<<
+BUND-3 (reference) snit/periode -1.258% · annualiseret -4.94% · t=-1.62
+
+
+==============================================================================================
+SAMLET OVERSIGT — ALLE 16 VARIANTER (ikke kun vinderne)
+==============================================================================================
+Variant                                 AnnExcess      t  År+/tot  2022+   OOS  StratDD  SPY-DD  StratVol  SPY-Vol     Resultat
+fuld/mom_12_1/monthly                      -5.94%  -1.87   5/15     True  True  -25.62% -23.93%    14.15%   14.11%          nej
+fuld/mom_12_1/monthly+overlay              -6.22%  -1.87   5/15     True  True  -27.59% -23.93%    12.78%   14.11%          nej
+fuld/mom_12_1/quarterly                    -3.59%  -1.17   6/15     True  True  -24.34% -23.93%    14.38%   14.49%          nej
+fuld/mom_12_1/quarterly+overlay            -2.65%  -0.84   6/15     True False  -28.52% -23.93%    13.59%   14.49%          nej
+fuld/mom_6_1/monthly                       -7.74%  -2.59   3/15     True  True  -31.07% -23.93%    16.28%    13.9%          nej
+fuld/mom_6_1/monthly+overlay               -6.47%  -2.14   4/15     True  True  -24.74% -23.93%    13.28%   14.01%          nej
+fuld/mom_6_1/quarterly                     -3.64%  -1.15   5/15     True  True  -20.19% -23.93%    15.52%   14.29%          nej
+fuld/mom_6_1/quarterly+overlay             -2.85%   -1.0   6/15     True False  -20.42% -23.93%    14.63%    14.4%          nej
+begraenset/mom_12_1/monthly                -3.25%  -1.23   6/15     True  True  -15.08% -23.93%    13.67%   14.11%          nej
+begraenset/mom_12_1/monthly+overlay        -3.75%  -1.36   6/15     True  True  -20.35% -23.93%    12.13%   14.11%          nej
+begraenset/mom_12_1/quarterly              -3.55%  -1.52   6/15     True  True  -24.34% -23.93%    13.78%   14.49%          nej
+begraenset/mom_12_1/quarterly+overlay      -3.86%  -1.58   6/15    False  True  -26.27% -23.93%    12.73%   14.49%          nej
+begraenset/mom_6_1/monthly                 -5.35%  -2.28   2/15     True  True  -19.23% -23.93%     13.3%    13.9%          nej
+begraenset/mom_6_1/monthly+overlay         -4.93%  -2.03   3/15     True  True  -19.71% -23.93%     11.6%   14.01%          nej
+begraenset/mom_6_1/quarterly               -3.29%  -1.24   5/15     True  True  -18.86% -23.93%    14.29%   14.29%          nej
+begraenset/mom_6_1/quarterly+overlay       -2.87%  -1.25   5/15     True  True  -21.45% -23.93%    13.13%    14.4%          nej
+
+KONKLUSION: 0 af 16 varianter opfylder ALLE fire pre-registrerede krav.
