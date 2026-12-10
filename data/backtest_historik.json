@@ -3516,8 +3516,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 293.3,
     "score": 9.5,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 292.5,
+    "afkast_30d": -0.27
   },
   {
     "id": 353,
@@ -4096,6 +4096,36 @@
     "anbefaling": "KØB",
     "pris_koeb": 173.3,
     "score": 8.1,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 411,
+    "ticker": "DIS",
+    "dato": "2026-12-10",
+    "anbefaling": "KØB",
+    "pris_koeb": 132.89,
+    "score": 8.3,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 412,
+    "ticker": "REGN",
+    "dato": "2026-12-10",
+    "anbefaling": "HOLD",
+    "pris_koeb": 1038.88,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 413,
+    "ticker": "MO",
+    "dato": "2026-12-10",
+    "anbefaling": "HOLD",
+    "pris_koeb": 77.35,
+    "score": 8.0,
     "pris_30d": null,
     "afkast_30d": null
   }
