@@ -66,6 +66,17 @@ jobs:
           GITHUB_ACTIONS: "true"
         run: python engine.py dyb
 
+      - name: Paper-trading (automatisk demo-handel, se paper_trading.py)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ETORO_API_KEY: ${{ secrets.ETORO_API_KEY }}
+          ETORO_USER_KEY: ${{ secrets.ETORO_USER_KEY }}
+          ETORO_DEMO: ${{ secrets.ETORO_DEMO }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GITHUB_ACTIONS: "true"
+        run: python paper_trading.py
+
       - name: Re-analysér aktive handler
         continue-on-error: true
         env:
@@ -98,6 +109,7 @@ jobs:
           git add data/backtest_historik.json data/backtest_resultater.json || true
           git add data/ml_training_data.json data/ml_model.pkl || true
           git add data/aktive_handler.json || true
+          git add data/paper_trades.json || true
           git diff --staged --quiet || git commit -m "📈 Daglig scanning $(date +'%Y-%m-%d %H:%M UTC')"
           git push
 

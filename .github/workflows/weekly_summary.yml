@@ -95,3 +95,52 @@ jobs:
           r = requests.post(discord_url, json=payload, timeout=15)
           print(f"Discord: {r.status_code} — {data['antal']} signaler, hit-rate {data['hit_rate_pct']}%")
           PYTHON
+
+      - name: Send paper-trading opsummering til Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_ACTIONS: "true"
+        run: |
+          python3 << 'PYTHON'
+          import os, requests
+          import paper_trading as pt  # henter paper_trades.json + SPY — rører ikke engine.py's live-handelsstier
+
+          discord_url = os.getenv("DISCORD_WEBHOOK", "")
+          if not discord_url:
+              print("Ingen DISCORD_WEBHOOK — springer over")
+              exit(0)
+
+          data = pt.hent_paper_trading_opsummering()
+
+          if data["antal_trades"] == 0:
+              print("Ingen paper-handler endnu — springer opsummering over")
+              exit(0)
+
+          farve = 0x4ade80 if data["netto_afkast_pct"] >= 0 else 0xf87171
+          excess = data.get("excess_vs_spy")
+          excess_linje = f"Netto vs. SPY: **{excess:+.2f}pp**" if excess is not None else "Netto vs. SPY: n/a (kunne ikke hente SPY-historik)"
+          hit_rate = data.get("hit_rate_pct")
+          hit_rate_linje = f"{hit_rate:.0f}%" if hit_rate is not None else "n/a (ingen lukkede handler endnu)"
+
+          linjer = [
+              f"**🧪 Paper-trading opsummering** · siden {data['start_dato']}",
+              f"Egenkapital: **${data['egenkapital_nu_usd']:.2f}** (start ${data['start_balance_usd']:.0f}) · "
+              f"Nettoafkast: **{data['netto_afkast_pct']:+.2f}%**",
+              f"SPY i samme periode: {data['spy_afkast_pct']:+.2f}%" if data.get("spy_afkast_pct") is not None else "SPY i samme periode: n/a",
+              excess_linje,
+              f"Handler: {data['antal_trades']} ({data['antal_aabne']} åbne, {data['antal_lukkede']} lukkede) · Hit-rate (lukkede): {hit_rate_linje}",
+          ]
+          if data["kill_switch_tripped"]:
+              linjer.append("🛑 Kill-switch er UDLØST — ingen nye paper-ordrer lægges før dette gennemses manuelt.")
+
+          payload = {
+              "username": "AI Aktie Rådgiver (Paper Trading)",
+              "embeds": [{
+                  "description": "\n".join(linjer),
+                  "color": farve,
+              }],
+          }
+          r = requests.post(discord_url, json=payload, timeout=15)
+          print(f"Discord: {r.status_code} — netto {data['netto_afkast_pct']:+.2f}%, excess {excess}")
+          PYTHON
