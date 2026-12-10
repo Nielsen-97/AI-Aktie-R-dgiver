@@ -1,0 +1,24 @@
+Insiderklynge-backtest — SEC EDGAR Form 4 + yfinance.
+SEC User-Agent: AI-Aktie-Raadgiver insider-cluster-research ()
+
+No-lookahead selvtest (klynge-detektion)...
+No-lookahead selvtest bestået.
+
+Henter rå P-kode-købsfilinger fra SEC EDGAR (2010→i dag)...
+Traceback (most recent call last):
+  File "/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/insider_cluster_backtest_2026-12.py", line 592, in <module>
+    main()
+  File "/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/insider_cluster_backtest_2026-12.py", line 542, in main
+    raw = build_raw_purchase_dataset(start_year=2010)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/insider_cluster_backtest_2026-12.py", line 264, in build_raw_purchase_dataset
+    links = discover_quarterly_zip_links(start_year)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/insider_cluster_backtest_2026-12.py", line 179, in discover_quarterly_zip_links
+    html = _sec_get(INSIDER_DATASETS_PAGE).text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/insider_cluster_backtest_2026-12.py", line 173, in _sec_get
+    r.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets
