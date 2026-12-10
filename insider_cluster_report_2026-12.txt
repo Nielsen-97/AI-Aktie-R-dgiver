@@ -206,21 +206,19 @@ Henter rå P-kode-købsfilinger fra SEC EDGAR (2010→i dag)...
 [67/67] henter https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/2026q1_form345.zip...
 /home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/insider_cluster_backtest_2026-12.py:268: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
   merged["filing_date"] = pd.to_datetime(merged["filing_date"], errors="coerce")
-$(NONE): possibly delisted; no timezone found
+Could not get exchangeTimezoneName for ticker '?RDW?' reason: 'chart'
 $(MCBC): possibly delisted; no timezone found
-$(RECV): possibly delisted; no timezone found
-$(NYSE:FBC): possibly delisted; no timezone found
-Could not get exchangeTimezoneName for ticker '?RDW?' reason: 'chart'
-$?RDW?: possibly delisted; no timezone found
-Could not get exchangeTimezoneName for ticker '?RDW?' reason: 'chart'
-$(LUMO): possibly delisted; no timezone found
-$(CHFC): possibly delisted; no timezone found
-$1314152: possibly delisted; no timezone found
 $--: possibly delisted; no timezone found
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: (CALX)"}}}
-HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: (NONE)"}}}
-$(CALX): possibly delisted; no timezone found
+$(LUMO): possibly delisted; no timezone found
+$1314152: possibly delisted; no timezone found
+$(NYSE:FBC): possibly delisted; no timezone found
+$(RECV): possibly delisted; no timezone found
 $(NONE): possibly delisted; no timezone found
+$(NONE): possibly delisted; no timezone found
+HTTP Error 404: {"finance":{"result":null,"error":{"code":"Not Found","description":"HTTP 404 Not Found"}}}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: (CHFC)"}}}
+$(CHFC): possibly delisted; no timezone found
+Could not get exchangeTimezoneName for ticker '?RDW?' reason: 'chart'
 $AACC: possibly delisted; no timezone found
 $AAIC: possibly delisted; no timezone found
 $AAIR: possibly delisted; no timezone found
@@ -237,8 +235,8 @@ $ABH: possibly delisted; no timezone found
 $ABL: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ABTL: possibly delisted; no timezone found
 $ABTO: possibly delisted; no timezone found
-$AC: possibly delisted; no timezone found
 $ABTX: possibly delisted; no timezone found
+$AC: possibly delisted; no timezone found
 $ACAR: possibly delisted; no timezone found
 $ACAR.OB: possibly delisted; no timezone found
 $ACAS: possibly delisted; no timezone found
@@ -246,43 +244,43 @@ $ACBI: possibly delisted; no timezone found
 $ACC: possibly delisted; no timezone found
 $ACCA: possibly delisted; no timezone found
 $ACER: possibly delisted; no timezone found
-$ACF: possibly delisted; no timezone found
 $ACFC: possibly delisted; no timezone found
+$ACF: possibly delisted; no timezone found
 $ACG: possibly delisted; no timezone found
 $ACGN: possibly delisted; no timezone found
-$ACHI: possibly delisted; no timezone found
 $ACHN: possibly delisted; no timezone found
+$ACHI: possibly delisted; no timezone found
 $ACLX: possibly delisted; no timezone found
 $ACMP: possibly delisted; no timezone found
 $ACOR: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ACPW: possibly delisted; no timezone found
-$ACRX: possibly delisted; no timezone found
 $ACSF: possibly delisted; no timezone found
+$ACRX: possibly delisted; no timezone found
 $ACTA: possibly delisted; no timezone found
 $ACUZ: possibly delisted; no timezone found
 $ACW: possibly delisted; no timezone found
-$ADAP: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ACY: possibly delisted; no timezone found
 $ADAT: possibly delisted; no timezone found
+$ADAP: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ADEP: possibly delisted; no timezone found
-$ADGE: possibly delisted; no timezone found
 $ADES: possibly delisted; no timezone found
+$ADGE: possibly delisted; no timezone found
 $ADGI: possibly delisted; no timezone found
-$ADLR: possibly delisted; no timezone found
 $ADK: possibly delisted; no timezone found
+$ADLR: possibly delisted; no timezone found
 $ADMP: possibly delisted; no timezone found
 $ADMS: possibly delisted; no timezone found
-$ADPT.PK: possibly delisted; no timezone found
 $ADOM: possibly delisted; no timezone found
+$ADPT.PK: possibly delisted; no timezone found
 $ADPTD.PK: possibly delisted; no timezone found
 $ADRO: possibly delisted; no timezone found
 $ADS: possibly delisted; no timezone found
-$ADVS: possibly delisted; no timezone found
 $ADVM: possibly delisted; no timezone found
-$ADXS: possibly delisted; no timezone found
 $AE: possibly delisted; no timezone found
-$AEGN: possibly delisted; no timezone found
+$ADXS: possibly delisted; no timezone found
+$ADVS: possibly delisted; no timezone found
 $AEGR: possibly delisted; no timezone found
+$AEGN: possibly delisted; no timezone found
 $AEHI: possibly delisted; no timezone found
 $AEMI.OB: possibly delisted; no timezone found
 $AEPI: possibly delisted; no timezone found
@@ -293,9 +291,9 @@ $AEXP: possibly delisted; no timezone found
 $AEY: possibly delisted; no timezone found
 $AFAM: possibly delisted; no timezone found
 $AFCB: possibly delisted; no timezone found
+$AFFM: possibly delisted; no timezone found
 $AFCO: possibly delisted; no timezone found
 $AFFX: possibly delisted; no timezone found
-$AFFM: possibly delisted; no timezone found
 $AFH: possibly delisted; no timezone found
 $AFI: possibly delisted; no timezone found
 $AFIN: possibly delisted; no timezone found
@@ -307,10 +305,10 @@ $AGLE: possibly delisted; no timezone found
 $AGN: possibly delisted; no timezone found
 $AGR: possibly delisted; no timezone found
 $AGRX: possibly delisted; no timezone found
-$AGS: possibly delisted; no timezone found
 $AGTC: possibly delisted; no timezone found
-$AGTI: possibly delisted; no timezone found
+$AGS: possibly delisted; no timezone found
 $AHC: possibly delisted; no timezone found
+$AGTI: possibly delisted; no timezone found
 $AHH: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $AHNR: possibly delisted; no timezone found
 $AHS: possibly delisted; no timezone found
@@ -321,39 +319,39 @@ $AIMT: possibly delisted; no timezone found
 $AINV: possibly delisted; no timezone found
 $AIRC: possibly delisted; no timezone found
 $AJX: possibly delisted; no timezone found
-$AKICU: possibly delisted; no timezone found
-$AKRO: possibly delisted; no timezone found
 $AKAO: possibly delisted; no timezone found
-$AKP: possibly delisted; no timezone found
-$AKU: possibly delisted; no timezone found
 $AKRX: possibly delisted; no timezone found
-$AKUS: possibly delisted; no timezone found
+$AKICU: possibly delisted; no timezone found
+$AKP: possibly delisted; no timezone found
+$AKRO: possibly delisted; no timezone found
 $AKS: possibly delisted; no timezone found
 $AKYA: possibly delisted; no timezone found
+$AKUS: possibly delisted; no timezone found
+$AKU: possibly delisted; no timezone found
 $AL: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ALBO: possibly delisted; no timezone found
+$ALEX: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ALDR: possibly delisted; no timezone found
 $ALDW: possibly delisted; no timezone found
-$ALEX: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ALIM: possibly delisted; no timezone found
 $ALLBD: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ALLK: possibly delisted; no timezone found
 $ALLI: possibly delisted; no timezone found
 $ALNA: possibly delisted; no timezone found
-$ALQA: possibly delisted; no timezone found
 $ALOR: possibly delisted; no timezone found
-$ALPN: possibly delisted; no timezone found
 $ALQA.OB: possibly delisted; no timezone found
+$ALPN: possibly delisted; no timezone found
+$ALQA: possibly delisted; no timezone found
 $ALR: possibly delisted; no timezone found
-$ALRX: possibly delisted; no timezone found
 $ALRN: possibly delisted; no timezone found
+$ALRX: possibly delisted; no timezone found
 $ALTA: possibly delisted; no timezone found
 $ALXN: possibly delisted; no timezone found
 $ALVR: possibly delisted; no timezone found
 $AMAM: possibly delisted; no timezone found
+$AMAG: possibly delisted; no timezone found
 $AMC,APE: possibly delisted; no timezone found
 $AMBI: possibly delisted; no timezone found
-$AMAG: possibly delisted; no timezone found
 $AMBC: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $AMCC: possibly delisted; no timezone found
 $AMED: possibly delisted; no timezone found
@@ -364,23 +362,23 @@ $AMOT: possibly delisted; no timezone found
 $AMPD: possibly delisted; no timezone found
 $AMPS: possibly delisted; no timezone found
 $AMRB: possibly delisted; no timezone found
-$AMRI: possibly delisted; no timezone found
 $AMRH: possibly delisted; no timezone found
+$AMRI: possibly delisted; no timezone found
 $AMRS: possibly delisted; no timezone found
 $AMTC: possibly delisted; no timezone found
-$AMWD: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $AMTI: possibly delisted; no timezone found
-$ANAT: possibly delisted; no timezone found
+$AMWD: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ANAC: possibly delisted; no timezone found
+$ANAT: possibly delisted; no timezone found
 $ANAD: possibly delisted; no timezone found
-$ANCI: possibly delisted; no timezone found
 $ANCB: possibly delisted; no timezone found
 $ANCX: possibly delisted; no timezone found
+$ANCI: possibly delisted; no timezone found
 $ANDN: possibly delisted; no timezone found
 $ANEN: possibly delisted; no timezone found
 $ANFC: possibly delisted; no timezone found
-$ANLYD: possibly delisted; no timezone found
 $ANLY: possibly delisted; no timezone found
+$ANLYD: possibly delisted; no timezone found
 $ANTS: possibly delisted; no timezone found
 $ANW: possibly delisted; no timezone found
 $ANY: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
@@ -392,27 +390,27 @@ $APEN: possibly delisted; no timezone found
 $APFC: possibly delisted; no timezone found
 $APHB: possibly delisted; no timezone found
 $APHY: possibly delisted; no timezone found
-$APL: possibly delisted; no timezone found
 $APIC: possibly delisted; no timezone found
+$APL: possibly delisted; no timezone found
 $APLS: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
-$APNC: possibly delisted; no timezone found
 $APLT: possibly delisted; no timezone found
 $APMIU: possibly delisted; no timezone found
+$APNC: possibly delisted; no timezone found
 $APNT: possibly delisted; no timezone found
 $APPH: possibly delisted; no timezone found
 $APPY: possibly delisted; no timezone found
-$APRN: possibly delisted; no timezone found
 $APRI: possibly delisted; no timezone found
 $APTO: possibly delisted; no timezone found
+$APRN: possibly delisted; no timezone found
 $APTS: possibly delisted; no timezone found
-$APU: possibly delisted; no timezone found
 $APTX: possibly delisted; no timezone found
+$APU: possibly delisted; no timezone found
 $AQQ: possibly delisted; no timezone found
 $AQUA: possibly delisted; no timezone found
 $AQXP: possibly delisted; no timezone found
 $ARA: possibly delisted; no timezone found
-$ARBX: possibly delisted; no timezone found
 $ARC: possibly delisted; no timezone found
+$ARBX: possibly delisted; no timezone found
 $ARCH: possibly delisted; no timezone found
 $ARCPP: possibly delisted; no timezone found
 $ARCW: possibly delisted; no timezone found
@@ -420,9 +418,9 @@ $ARDM: possibly delisted; no timezone found
 $AREX: possibly delisted; no timezone found
 $ARGS: possibly delisted; no timezone found
 $ARII: possibly delisted; no timezone found
+$ARMF: possibly delisted; no timezone found
 $ARLZ: possibly delisted; no timezone found
 $ARNC: possibly delisted; no timezone found
-$ARMF: possibly delisted; no timezone found
 $ARO: possibly delisted; no timezone found
 $ARPO: possibly delisted; no timezone found
 $ARQL: possibly delisted; no timezone found
@@ -434,8 +432,8 @@ $ARWA: possibly delisted; no timezone found
 $ARYB: possibly delisted; no timezone found
 $ARYA: possibly delisted; no timezone found
 $ASEI: possibly delisted; no timezone found
-$ASBC: possibly delisted; no timezone found
 $ASBB: possibly delisted; no timezone found
+$ASBC: possibly delisted; no timezone found
 $ASFI: possibly delisted; no timezone found
 $ASFG: possibly delisted; no timezone found
 $ASGN: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
@@ -444,81 +442,81 @@ $ASPX: possibly delisted; no timezone found
 $AST: possibly delisted; no timezone found
 $ASX:CRN: possibly delisted; no timezone found
 $ATAX: possibly delisted; no timezone found
-$ATEA: possibly delisted; no timezone found
 $ATAXZ: possibly delisted; no timezone found
+$ATEA: possibly delisted; no timezone found
 $ATGE: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
-$ATHL: possibly delisted; no timezone found
 $ATHA: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ATH: possibly delisted; no timezone found
+$ATHL: possibly delisted; no timezone found
 $ATLN: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $ATNF: possibly delisted; no timezone found
 $ATNX: possibly delisted; no timezone found
 $ATNY: possibly delisted; no timezone found
 $ATPG: possibly delisted; no timezone found
-$ATRN: possibly delisted; no timezone found
 $ATRM: possibly delisted; no timezone found
 $ATRS: possibly delisted; no timezone found
-$ATSG: possibly delisted; no timezone found
+$ATRN: possibly delisted; no timezone found
 $ATSC: possibly delisted; no timezone found
-$ATUS: possibly delisted; no timezone found
+$ATSG: possibly delisted; no timezone found
 $ATU: possibly delisted; no timezone found
+$ATUS: possibly delisted; no timezone found
 $ATXS: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
-$AUGX: possibly delisted; no timezone found
 $AUGG: possibly delisted; no timezone found
+$AUGX: possibly delisted; no timezone found
 $AURZ.OB: possibly delisted; no timezone found
 $AUXL: possibly delisted; no timezone found
 $AUXO.OB: possibly delisted; no timezone found
 $AVCA: possibly delisted; no timezone found
-$AVDL: possibly delisted; no timezone found
 $AVDR: possibly delisted; no timezone found
+$AVDL: possibly delisted; no timezone found
 $AVEO: possibly delisted; no timezone found
 $AVG: possibly delisted; no timezone found
 $AVID: possibly delisted; no timezone found
 $AVII: possibly delisted; no timezone found
 $AVLR: possibly delisted; no timezone found
-$AVNR: possibly delisted; no timezone found
 $AVNS: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
+$AVNR: possibly delisted; no timezone found
 $AVNU: possibly delisted; no timezone found
 $AVP: possibly delisted; no timezone found
 $AVRO: possibly delisted; no timezone found
 $AVTE: possibly delisted; no timezone found
-$AVYA: possibly delisted; no timezone found
 $AVXS: possibly delisted; no timezone found
+$AVYA: possibly delisted; no timezone found
 $AWH: possibly delisted; no timezone found
 $AWSR.0B: possibly delisted; no timezone found
-$AXDX: possibly delisted; no timezone found
-$AXE: possibly delisted; no timezone found
 $AXAS: possibly delisted; no timezone found
-$AXL: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
-$AXK: possibly delisted; no timezone found
-$AXIH: possibly delisted; no timezone found
+$AXE: possibly delisted; no timezone found
+$AXDX: possibly delisted; no timezone found
 $AXIA3: possibly delisted; no timezone found
+$AXIH: possibly delisted; no timezone found
+$AXK: possibly delisted; no timezone found
+$AXL: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $AXLA: possibly delisted; no timezone found
 $AXLL: possibly delisted; no timezone found
 $AXPLF: possibly delisted; no timezone found
 $AXST: possibly delisted; no timezone found
-$AYN: possibly delisted; no timezone found
 $AYLA: possibly delisted; no timezone found
-$AYX: possibly delisted; no timezone found
 $AYR: possibly delisted; no timezone found
+$AYN: possibly delisted; no timezone found
+$AYX: possibly delisted; no timezone found
 $AZEK: possibly delisted; no timezone found
 $AZRX: possibly delisted; no timezone found
 $AZYO: possibly delisted; no timezone found
 $BAAP FB: possibly delisted; no timezone found
 $BAGL: possibly delisted; no timezone found
 $BAMM: possibly delisted; no timezone found
-$BAS: possibly delisted; no timezone found
 $BASI: possibly delisted; no timezone found
 $BASE: possibly delisted; no timezone found
-$BATS: possibly delisted; no timezone found
+$BAS: possibly delisted; no timezone found
 $BAXS: possibly delisted; no timezone found
 $BAYK: possibly delisted; no timezone found
+$BATS: possibly delisted; no timezone found
 $BBEP: possibly delisted; no timezone found
 $BBG: possibly delisted; no timezone found
 $BBI: possibly delisted; no timezone found
 $BBND: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
-$BBOX: possibly delisted; no timezone found
 $BBNK: possibly delisted; no timezone found
+$BBOX: possibly delisted; no timezone found
 $BBRG: possibly delisted; no timezone found
 $BCACU: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $BCAR: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
@@ -526,75 +524,72 @@ $BCEI: possibly delisted; no timezone found
 $BCOV: possibly delisted; no timezone found
 $BCRH: possibly delisted; no timezone found
 $BCST: possibly delisted; no timezone found
-$BCYP: possibly delisted; no timezone found
 $BDBD: possibly delisted; no timezone found
+$BCYP: possibly delisted; no timezone found
 $BDCG: possibly delisted; no timezone found
-$BDE: possibly delisted; no timezone found
 $BDCV: possibly delisted; no timezone found
+$BDE: possibly delisted; no timezone found
 $BDGE: possibly delisted; no timezone found
-$BDSI: possibly delisted; no timezone found
 $BDR: possibly delisted; no timezone found
-$BEAC.OTC: possibly delisted; no timezone found
+$BDSI: possibly delisted; no timezone found
 $BEAC.OB: possibly delisted; no timezone found
+$BEAC.OTC: possibly delisted; no timezone found
 $BEAV: possibly delisted; no timezone found
-$BECN: possibly delisted; no timezone found
 $BEE: possibly delisted; no timezone found
+$BECN: possibly delisted; no timezone found
 $BELV: possibly delisted; no timezone found
 $BERY: possibly delisted; no timezone found
 $BEXP: possibly delisted; no timezone found
 Failed to get ticker 'BFCF/BFCFB' reason: Expecting value: line 1 column 1 (char 0)
 $BFCF/BFCFB: possibly delisted; no timezone found
 Failed to get ticker 'BFCF/BFCFB' reason: Expecting value: line 1 column 1 (char 0)
-$BFFI: possibly delisted; no timezone found
 $BFGC: possibly delisted; no timezone found
+$BFFI: possibly delisted; no timezone found
 $BFGCD: possibly delisted; no timezone found
 $BFI: possibly delisted; no timezone found
 $BFK: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $BFZ: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $BGFLX: possibly delisted; no timezone found
-$BGG: possibly delisted; no timezone found
 $BGFV: possibly delisted; no timezone found
+$BGG: possibly delisted; no timezone found
 $BGNE: possibly delisted; no timezone found
 $BHAC: possibly delisted; no timezone found
 $BHBK: possibly delisted; no timezone found
 $BHG: possibly delisted; no timezone found
-$BHGE: possibly delisted; no timezone found
 $BHL: possibly delisted; no timezone found
+$BHGE: possibly delisted; no timezone found
 $BHLB: possibly delisted; no timezone found
 $BHTG: possibly delisted; no timezone found
 $BICL: possibly delisted; no timezone found
-$BIF: possibly delisted; no timezone found
-$BIG: possibly delisted; no timezone found
 $BIGC: possibly delisted; no timezone found
+$BIF: possibly delisted; no timezone found
 $BIGZ: possibly delisted; no timezone found
-$BIOA.U: possibly delisted; no timezone found
+$BIG: possibly delisted; no timezone found
 $BIND: possibly delisted; no timezone found
-$BIOL: possibly delisted; no timezone found
-$BIOC: possibly delisted; no timezone found
-$BIOS: possibly delisted; no timezone found
 $BIOR: possibly delisted; no timezone found
+$BIOA.U: possibly delisted; no timezone found
+$BIOC: possibly delisted; no timezone found
+$BIOL: possibly delisted; no timezone found
+$BIOS: possibly delisted; no timezone found
 $BIVV: possibly delisted; no timezone found
 $BITE: possibly delisted; no timezone found
-$BKCC: possibly delisted; no timezone found
-$BKEP: possibly delisted; no timezone found
 $BK: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
+$BKEP: possibly delisted; no timezone found
+$BKCC: possibly delisted; no timezone found
 $BKFS: possibly delisted; no timezone found
-$BKMU: possibly delisted; no timezone found
 $BKJ: possibly delisted; no timezone found
+$BKMU: possibly delisted; no timezone found
 $BKS: possibly delisted; no timezone found
 $BKYF: possibly delisted; no timezone found
 $BKYI.OB: possibly delisted; no timezone found
 $BLAK: possibly delisted; no timezone found
 $BLCM: possibly delisted; no timezone found
-$BLDE: possibly delisted; no timezone found
 $BLD: possibly delisted; no timezone found
+$BLDE: possibly delisted; no timezone found
 $BLFY: possibly delisted; no price data found  (1d 1928-01-04 -> 2026-12-10)
 $BLGX: possibly delisted; no timezone found
-$BLI: possibly delisted; no timezone found
 $BLL: possibly delisted; no timezone found
-$BLMT: possibly delisted; no timezone found
-$BLPH: possibly delisted; no timezone found
-$BLSK: possibly delisted; no timezone found
+$BLI: possibly delisted; no timezone found
 Rå P-kode-filinger: 348837 rækker, 12923 unikke tickere
 
 Detekterer kandidat-klynger (begge varianter, ren pandas, intet netværk)...
@@ -602,212 +597,217 @@ Detekterer kandidat-klynger (begge varianter, ren pandas, intet netværk)...
   B_2insidere_45dage: 35762 kandidat-klynger, 9108 unikke tickere
 
 Forhenter kurs + udestående aktier PARALLELT for 9110 unikke tickere (inkl. benchmarks)...
-  ...forhentet 50/9110 tickere (6s, 8.4/s)
-  ...forhentet 100/9110 tickere (10s, 10.1/s)
-  ...forhentet 150/9110 tickere (14s, 10.5/s)
-  ...forhentet 200/9110 tickere (18s, 11.1/s)
-  ...forhentet 250/9110 tickere (20s, 12.4/s)
-  ...forhentet 300/9110 tickere (22s, 13.5/s)
-  ...forhentet 350/9110 tickere (25s, 13.9/s)
-  ...forhentet 400/9110 tickere (29s, 13.6/s)
-  ...forhentet 450/9110 tickere (34s, 13.4/s)
+  ...forhentet 50/9110 tickere (5s, 9.2/s)
+  ...forhentet 100/9110 tickere (9s, 10.6/s)
+  ...forhentet 150/9110 tickere (14s, 11.0/s)
+  ...forhentet 200/9110 tickere (17s, 11.5/s)
+  ...forhentet 250/9110 tickere (20s, 12.7/s)
+  ...forhentet 300/9110 tickere (21s, 14.0/s)
+  ...forhentet 350/9110 tickere (25s, 14.3/s)
+  ...forhentet 400/9110 tickere (29s, 13.7/s)
+  ...forhentet 450/9110 tickere (33s, 13.6/s)
   ...forhentet 500/9110 tickere (37s, 13.6/s)
   ...forhentet 550/9110 tickere (40s, 13.6/s)
-  ...forhentet 600/9110 tickere (44s, 13.5/s)
-  ...forhentet 650/9110 tickere (48s, 13.5/s)
-  ...forhentet 700/9110 tickere (52s, 13.5/s)
-  ...forhentet 750/9110 tickere (56s, 13.4/s)
+  ...forhentet 600/9110 tickere (45s, 13.4/s)
+  ...forhentet 650/9110 tickere (48s, 13.4/s)
+  ...forhentet 700/9110 tickere (52s, 13.3/s)
+  ...forhentet 750/9110 tickere (56s, 13.3/s)
   ...forhentet 800/9110 tickere (59s, 13.6/s)
-  ...forhentet 850/9110 tickere (71s, 11.9/s)
-  ...forhentet 900/9110 tickere (88s, 10.2/s)
-  ...forhentet 950/9110 tickere (105s, 9.0/s)
-  ...forhentet 1000/9110 tickere (121s, 8.2/s)
-  ...forhentet 1050/9110 tickere (138s, 7.6/s)
-  ...forhentet 1100/9110 tickere (154s, 7.1/s)
-  ...forhentet 1150/9110 tickere (170s, 6.7/s)
-  ...forhentet 1200/9110 tickere (187s, 6.4/s)
-  ...forhentet 1250/9110 tickere (203s, 6.2/s)
-  ...forhentet 1300/9110 tickere (219s, 5.9/s)
-  ...forhentet 1350/9110 tickere (236s, 5.7/s)
-  ...forhentet 1400/9110 tickere (253s, 5.5/s)
-  ...forhentet 1450/9110 tickere (271s, 5.3/s)
-  ...forhentet 1500/9110 tickere (288s, 5.2/s)
-  ...forhentet 1550/9110 tickere (304s, 5.1/s)
-  ...forhentet 1600/9110 tickere (322s, 5.0/s)
-  ...forhentet 1650/9110 tickere (338s, 4.9/s)
+  ...forhentet 850/9110 tickere (74s, 11.5/s)
+  ...forhentet 900/9110 tickere (90s, 10.0/s)
+  ...forhentet 950/9110 tickere (108s, 8.8/s)
+  ...forhentet 1000/9110 tickere (125s, 8.0/s)
+  ...forhentet 1050/9110 tickere (142s, 7.4/s)
+  ...forhentet 1100/9110 tickere (158s, 6.9/s)
+  ...forhentet 1150/9110 tickere (175s, 6.6/s)
+  ...forhentet 1200/9110 tickere (192s, 6.2/s)
+  ...forhentet 1250/9110 tickere (209s, 6.0/s)
+  ...forhentet 1300/9110 tickere (226s, 5.8/s)
+  ...forhentet 1350/9110 tickere (242s, 5.6/s)
+  ...forhentet 1400/9110 tickere (259s, 5.4/s)
+  ...forhentet 1450/9110 tickere (275s, 5.3/s)
+  ...forhentet 1500/9110 tickere (291s, 5.2/s)
+  ...forhentet 1550/9110 tickere (307s, 5.1/s)
+  ...forhentet 1600/9110 tickere (323s, 5.0/s)
+  ...forhentet 1650/9110 tickere (339s, 4.9/s)
   ...forhentet 1700/9110 tickere (356s, 4.8/s)
-  ...forhentet 1750/9110 tickere (373s, 4.7/s)
-  ...forhentet 1800/9110 tickere (390s, 4.6/s)
-  ...forhentet 1850/9110 tickere (407s, 4.5/s)
-  ...forhentet 1900/9110 tickere (423s, 4.5/s)
+  ...forhentet 1750/9110 tickere (375s, 4.7/s)
+  ...forhentet 1800/9110 tickere (392s, 4.6/s)
+  ...forhentet 1850/9110 tickere (408s, 4.5/s)
+  ...forhentet 1900/9110 tickere (424s, 4.5/s)
   ...forhentet 1950/9110 tickere (439s, 4.4/s)
-  ...forhentet 2000/9110 tickere (456s, 4.4/s)
+  ...forhentet 2000/9110 tickere (455s, 4.4/s)
   ...forhentet 2050/9110 tickere (471s, 4.4/s)
   ...forhentet 2100/9110 tickere (487s, 4.3/s)
   ...forhentet 2150/9110 tickere (503s, 4.3/s)
-  ...forhentet 2200/9110 tickere (520s, 4.2/s)
-  ...forhentet 2250/9110 tickere (536s, 4.2/s)
+  ...forhentet 2200/9110 tickere (519s, 4.2/s)
+  ...forhentet 2250/9110 tickere (535s, 4.2/s)
   ...forhentet 2300/9110 tickere (552s, 4.2/s)
-  ...forhentet 2350/9110 tickere (570s, 4.1/s)
-  ...forhentet 2400/9110 tickere (586s, 4.1/s)
-  ...forhentet 2450/9110 tickere (602s, 4.1/s)
-  ...forhentet 2500/9110 tickere (620s, 4.0/s)
-  ...forhentet 2550/9110 tickere (638s, 4.0/s)
-  ...forhentet 2600/9110 tickere (654s, 4.0/s)
-  ...forhentet 2650/9110 tickere (671s, 4.0/s)
-  ...forhentet 2700/9110 tickere (687s, 3.9/s)
-  ...forhentet 2750/9110 tickere (704s, 3.9/s)
-  ...forhentet 2800/9110 tickere (720s, 3.9/s)
-  ...forhentet 2850/9110 tickere (736s, 3.9/s)
-  ...forhentet 2900/9110 tickere (751s, 3.9/s)
-  ...forhentet 2950/9110 tickere (767s, 3.8/s)
-  ...forhentet 3000/9110 tickere (782s, 3.8/s)
-  ...forhentet 3050/9110 tickere (798s, 3.8/s)
-  ...forhentet 3100/9110 tickere (814s, 3.8/s)
-  ...forhentet 3150/9110 tickere (831s, 3.8/s)
-  ...forhentet 3200/9110 tickere (846s, 3.8/s)
-  ...forhentet 3250/9110 tickere (862s, 3.8/s)
-  ...forhentet 3300/9110 tickere (877s, 3.8/s)
-  ...forhentet 3350/9110 tickere (892s, 3.8/s)
-  ...forhentet 3400/9110 tickere (907s, 3.8/s)
-  ...forhentet 3450/9110 tickere (923s, 3.7/s)
-  ...forhentet 3500/9110 tickere (939s, 3.7/s)
-  ...forhentet 3550/9110 tickere (955s, 3.7/s)
-  ...forhentet 3600/9110 tickere (971s, 3.7/s)
-  ...forhentet 3650/9110 tickere (987s, 3.7/s)
-  ...forhentet 3700/9110 tickere (1004s, 3.7/s)
-  ...forhentet 3750/9110 tickere (1020s, 3.7/s)
-  ...forhentet 3800/9110 tickere (1036s, 3.7/s)
-  ...forhentet 3850/9110 tickere (1051s, 3.7/s)
-  ...forhentet 3900/9110 tickere (1068s, 3.7/s)
-  ...forhentet 3950/9110 tickere (1083s, 3.6/s)
-  ...forhentet 4000/9110 tickere (1099s, 3.6/s)
-  ...forhentet 4050/9110 tickere (1114s, 3.6/s)
-  ...forhentet 4100/9110 tickere (1128s, 3.6/s)
-  ...forhentet 4150/9110 tickere (1144s, 3.6/s)
-  ...forhentet 4200/9110 tickere (1158s, 3.6/s)
-  ...forhentet 4250/9110 tickere (1172s, 3.6/s)
-  ...forhentet 4300/9110 tickere (1185s, 3.6/s)
-  ...forhentet 4350/9110 tickere (1200s, 3.6/s)
-  ...forhentet 4400/9110 tickere (1215s, 3.6/s)
-  ...forhentet 4450/9110 tickere (1231s, 3.6/s)
-  ...forhentet 4500/9110 tickere (1247s, 3.6/s)
-  ...forhentet 4550/9110 tickere (1263s, 3.6/s)
-  ...forhentet 4600/9110 tickere (1279s, 3.6/s)
-  ...forhentet 4650/9110 tickere (1295s, 3.6/s)
-  ...forhentet 4700/9110 tickere (1311s, 3.6/s)
-  ...forhentet 4750/9110 tickere (1328s, 3.6/s)
-  ...forhentet 4800/9110 tickere (1344s, 3.6/s)
-  ...forhentet 4850/9110 tickere (1358s, 3.6/s)
-  ...forhentet 4900/9110 tickere (1373s, 3.6/s)
-  ...forhentet 4950/9110 tickere (1387s, 3.6/s)
-  ...forhentet 5000/9110 tickere (1402s, 3.6/s)
-  ...forhentet 5050/9110 tickere (1417s, 3.6/s)
-  ...forhentet 5100/9110 tickere (1431s, 3.6/s)
-  ...forhentet 5150/9110 tickere (1447s, 3.6/s)
-  ...forhentet 5200/9110 tickere (1461s, 3.6/s)
+  ...forhentet 2350/9110 tickere (569s, 4.1/s)
+  ...forhentet 2400/9110 tickere (585s, 4.1/s)
+  ...forhentet 2450/9110 tickere (601s, 4.1/s)
+  ...forhentet 2500/9110 tickere (618s, 4.0/s)
+  ...forhentet 2550/9110 tickere (634s, 4.0/s)
+  ...forhentet 2600/9110 tickere (651s, 4.0/s)
+  ...forhentet 2650/9110 tickere (667s, 4.0/s)
+  ...forhentet 2700/9110 tickere (684s, 3.9/s)
+  ...forhentet 2750/9110 tickere (699s, 3.9/s)
+  ...forhentet 2800/9110 tickere (716s, 3.9/s)
+  ...forhentet 2850/9110 tickere (732s, 3.9/s)
+  ...forhentet 2900/9110 tickere (748s, 3.9/s)
+  ...forhentet 2950/9110 tickere (764s, 3.9/s)
+  ...forhentet 3000/9110 tickere (780s, 3.8/s)
+  ...forhentet 3050/9110 tickere (796s, 3.8/s)
+  ...forhentet 3100/9110 tickere (813s, 3.8/s)
+  ...forhentet 3150/9110 tickere (830s, 3.8/s)
+  ...forhentet 3200/9110 tickere (845s, 3.8/s)
+  ...forhentet 3250/9110 tickere (861s, 3.8/s)
+  ...forhentet 3300/9110 tickere (876s, 3.8/s)
+  ...forhentet 3350/9110 tickere (891s, 3.8/s)
+  ...forhentet 3400/9110 tickere (906s, 3.8/s)
+  ...forhentet 3450/9110 tickere (921s, 3.7/s)
+  ...forhentet 3500/9110 tickere (938s, 3.7/s)
+  ...forhentet 3550/9110 tickere (953s, 3.7/s)
+  ...forhentet 3600/9110 tickere (968s, 3.7/s)
+  ...forhentet 3650/9110 tickere (985s, 3.7/s)
+  ...forhentet 3700/9110 tickere (1002s, 3.7/s)
+  ...forhentet 3750/9110 tickere (1017s, 3.7/s)
+  ...forhentet 3800/9110 tickere (1033s, 3.7/s)
+  ...forhentet 3850/9110 tickere (1049s, 3.7/s)
+  ...forhentet 3900/9110 tickere (1065s, 3.7/s)
+  ...forhentet 3950/9110 tickere (1081s, 3.7/s)
+  ...forhentet 4000/9110 tickere (1098s, 3.6/s)
+  ...forhentet 4050/9110 tickere (1112s, 3.6/s)
+  ...forhentet 4100/9110 tickere (1127s, 3.6/s)
+  ...forhentet 4150/9110 tickere (1143s, 3.6/s)
+  ...forhentet 4200/9110 tickere (1157s, 3.6/s)
+  ...forhentet 4250/9110 tickere (1171s, 3.6/s)
+  ...forhentet 4300/9110 tickere (1184s, 3.6/s)
+  ...forhentet 4350/9110 tickere (1199s, 3.6/s)
+  ...forhentet 4400/9110 tickere (1214s, 3.6/s)
+  ...forhentet 4450/9110 tickere (1229s, 3.6/s)
+  ...forhentet 4500/9110 tickere (1244s, 3.6/s)
+  ...forhentet 4550/9110 tickere (1259s, 3.6/s)
+  ...forhentet 4600/9110 tickere (1274s, 3.6/s)
+  ...forhentet 4650/9110 tickere (1289s, 3.6/s)
+  ...forhentet 4700/9110 tickere (1305s, 3.6/s)
+  ...forhentet 4750/9110 tickere (1320s, 3.6/s)
+  ...forhentet 4800/9110 tickere (1336s, 3.6/s)
+  ...forhentet 4850/9110 tickere (1351s, 3.6/s)
+  ...forhentet 4900/9110 tickere (1367s, 3.6/s)
+  ...forhentet 4950/9110 tickere (1382s, 3.6/s)
+  ...forhentet 5000/9110 tickere (1398s, 3.6/s)
+  ...forhentet 5050/9110 tickere (1414s, 3.6/s)
+  ...forhentet 5100/9110 tickere (1429s, 3.6/s)
+  ...forhentet 5150/9110 tickere (1445s, 3.6/s)
+  ...forhentet 5200/9110 tickere (1460s, 3.6/s)
   ...forhentet 5250/9110 tickere (1476s, 3.6/s)
   ...forhentet 5300/9110 tickere (1492s, 3.6/s)
-  ...forhentet 5350/9110 tickere (1504s, 3.6/s)
-  ...forhentet 5400/9110 tickere (1518s, 3.6/s)
-  ...forhentet 5450/9110 tickere (1532s, 3.6/s)
-  ...forhentet 5500/9110 tickere (1548s, 3.6/s)
-  ...forhentet 5550/9110 tickere (1563s, 3.6/s)
-  ...forhentet 5600/9110 tickere (1577s, 3.6/s)
+  ...forhentet 5350/9110 tickere (1506s, 3.6/s)
+  ...forhentet 5400/9110 tickere (1520s, 3.6/s)
+  ...forhentet 5450/9110 tickere (1533s, 3.6/s)
+  ...forhentet 5500/9110 tickere (1550s, 3.5/s)
+  ...forhentet 5550/9110 tickere (1564s, 3.5/s)
+  ...forhentet 5600/9110 tickere (1579s, 3.5/s)
   ...forhentet 5650/9110 tickere (1595s, 3.5/s)
-  ...forhentet 5700/9110 tickere (1608s, 3.5/s)
-  ...forhentet 5750/9110 tickere (1623s, 3.5/s)
-  ...forhentet 5800/9110 tickere (1639s, 3.5/s)
+  ...forhentet 5700/9110 tickere (1609s, 3.5/s)
+  ...forhentet 5750/9110 tickere (1625s, 3.5/s)
+  ...forhentet 5800/9110 tickere (1640s, 3.5/s)
   ...forhentet 5850/9110 tickere (1656s, 3.5/s)
-  ...forhentet 5900/9110 tickere (1669s, 3.5/s)
-  ...forhentet 5950/9110 tickere (1684s, 3.5/s)
-  ...forhentet 6000/9110 tickere (1699s, 3.5/s)
-  ...forhentet 6050/9110 tickere (1714s, 3.5/s)
-  ...forhentet 6100/9110 tickere (1729s, 3.5/s)
-  ...forhentet 6150/9110 tickere (1744s, 3.5/s)
-  ...forhentet 6200/9110 tickere (1758s, 3.5/s)
-  ...forhentet 6250/9110 tickere (1771s, 3.5/s)
-  ...forhentet 6300/9110 tickere (1785s, 3.5/s)
-  ...forhentet 6350/9110 tickere (1799s, 3.5/s)
-  ...forhentet 6400/9110 tickere (1815s, 3.5/s)
-  ...forhentet 6450/9110 tickere (1830s, 3.5/s)
-  ...forhentet 6500/9110 tickere (1843s, 3.5/s)
-  ...forhentet 6550/9110 tickere (1858s, 3.5/s)
-  ...forhentet 6600/9110 tickere (1865s, 3.5/s)
-  ...forhentet 6650/9110 tickere (1872s, 3.6/s)
-  ...forhentet 6700/9110 tickere (1887s, 3.6/s)
-  ...forhentet 6750/9110 tickere (1903s, 3.5/s)
-  ...forhentet 6800/9110 tickere (1916s, 3.5/s)
-  ...forhentet 6850/9110 tickere (1932s, 3.5/s)
-  ...forhentet 6900/9110 tickere (1947s, 3.5/s)
-  ...forhentet 6950/9110 tickere (1961s, 3.5/s)
-  ...forhentet 7000/9110 tickere (1975s, 3.5/s)
-  ...forhentet 7050/9110 tickere (1990s, 3.5/s)
-  ...forhentet 7100/9110 tickere (2005s, 3.5/s)
-  ...forhentet 7150/9110 tickere (2021s, 3.5/s)
-  ...forhentet 7200/9110 tickere (2036s, 3.5/s)
-  ...forhentet 7250/9110 tickere (2051s, 3.5/s)
-  ...forhentet 7300/9110 tickere (2064s, 3.5/s)
-  ...forhentet 7350/9110 tickere (2079s, 3.5/s)
-  ...forhentet 7400/9110 tickere (2094s, 3.5/s)
-  ...forhentet 7450/9110 tickere (2108s, 3.5/s)
-  ...forhentet 7500/9110 tickere (2120s, 3.5/s)
-  ...forhentet 7550/9110 tickere (2132s, 3.5/s)
-  ...forhentet 7600/9110 tickere (2146s, 3.5/s)
-  ...forhentet 7650/9110 tickere (2160s, 3.5/s)
-  ...forhentet 7700/9110 tickere (2173s, 3.5/s)
-  ...forhentet 7750/9110 tickere (2187s, 3.5/s)
-  ...forhentet 7800/9110 tickere (2202s, 3.5/s)
-  ...forhentet 7850/9110 tickere (2215s, 3.5/s)
-  ...forhentet 7900/9110 tickere (2229s, 3.5/s)
-  ...forhentet 7950/9110 tickere (2244s, 3.5/s)
-  ...forhentet 8000/9110 tickere (2258s, 3.5/s)
-  ...forhentet 8050/9110 tickere (2271s, 3.5/s)
-  ...forhentet 8100/9110 tickere (2286s, 3.5/s)
-  ...forhentet 8150/9110 tickere (2299s, 3.5/s)
-  ...forhentet 8200/9110 tickere (2313s, 3.5/s)
-  ...forhentet 8250/9110 tickere (2326s, 3.5/s)
-  ...forhentet 8300/9110 tickere (2339s, 3.5/s)
-  ...forhentet 8350/9110 tickere (2353s, 3.5/s)
-  ...forhentet 8400/9110 tickere (2367s, 3.5/s)
-  ...forhentet 8450/9110 tickere (2378s, 3.6/s)
-  ...forhentet 8500/9110 tickere (2393s, 3.6/s)
-  ...forhentet 8550/9110 tickere (2407s, 3.6/s)
-  ...forhentet 8600/9110 tickere (2421s, 3.6/s)
-  ...forhentet 8650/9110 tickere (2433s, 3.6/s)
-  ...forhentet 8700/9110 tickere (2448s, 3.6/s)
-  ...forhentet 8750/9110 tickere (2460s, 3.6/s)
-  ...forhentet 8800/9110 tickere (2472s, 3.6/s)
-  ...forhentet 8850/9110 tickere (2485s, 3.6/s)
-  ...forhentet 8900/9110 tickere (2500s, 3.6/s)
-  ...forhentet 8950/9110 tickere (2513s, 3.6/s)
-  ...forhentet 9000/9110 tickere (2525s, 3.6/s)
-  ...forhentet 9050/9110 tickere (2533s, 3.6/s)
-  ...forhentet 9100/9110 tickere (2536s, 3.6/s)
-  ...forhentet 9110/9110 tickere (2540s, 3.6/s)
+  ...forhentet 5900/9110 tickere (1670s, 3.5/s)
+  ...forhentet 5950/9110 tickere (1685s, 3.5/s)
+  ...forhentet 6000/9110 tickere (1701s, 3.5/s)
+  ...forhentet 6050/9110 tickere (1718s, 3.5/s)
+  ...forhentet 6100/9110 tickere (1732s, 3.5/s)
+  ...forhentet 6150/9110 tickere (1752s, 3.5/s)
+  ...forhentet 6200/9110 tickere (1766s, 3.5/s)
+  ...forhentet 6250/9110 tickere (1780s, 3.5/s)
+  ...forhentet 6300/9110 tickere (1795s, 3.5/s)
+  ...forhentet 6350/9110 tickere (1808s, 3.5/s)
+  ...forhentet 6400/9110 tickere (1825s, 3.5/s)
+  ...forhentet 6450/9110 tickere (1839s, 3.5/s)
+  ...forhentet 6500/9110 tickere (1853s, 3.5/s)
+  ...forhentet 6550/9110 tickere (1867s, 3.5/s)
+  ...forhentet 6600/9110 tickere (1874s, 3.5/s)
+  ...forhentet 6650/9110 tickere (1880s, 3.5/s)
+  ...forhentet 6700/9110 tickere (1896s, 3.5/s)
+  ...forhentet 6750/9110 tickere (1911s, 3.5/s)
+  ...forhentet 6800/9110 tickere (1925s, 3.5/s)
+  ...forhentet 6850/9110 tickere (1940s, 3.5/s)
+  ...forhentet 6900/9110 tickere (1956s, 3.5/s)
+  ...forhentet 6950/9110 tickere (1971s, 3.5/s)
+  ...forhentet 7000/9110 tickere (1984s, 3.5/s)
+  ...forhentet 7050/9110 tickere (1999s, 3.5/s)
+  ...forhentet 7100/9110 tickere (2014s, 3.5/s)
+  ...forhentet 7150/9110 tickere (2029s, 3.5/s)
+  ...forhentet 7200/9110 tickere (2045s, 3.5/s)
+  ...forhentet 7250/9110 tickere (2059s, 3.5/s)
+  ...forhentet 7300/9110 tickere (2072s, 3.5/s)
+  ...forhentet 7350/9110 tickere (2088s, 3.5/s)
+  ...forhentet 7400/9110 tickere (2103s, 3.5/s)
+  ...forhentet 7450/9110 tickere (2117s, 3.5/s)
+  ...forhentet 7500/9110 tickere (2129s, 3.5/s)
+  ...forhentet 7550/9110 tickere (2142s, 3.5/s)
+  ...forhentet 7600/9110 tickere (2156s, 3.5/s)
+  ...forhentet 7650/9110 tickere (2170s, 3.5/s)
+  ...forhentet 7700/9110 tickere (2184s, 3.5/s)
+  ...forhentet 7750/9110 tickere (2197s, 3.5/s)
+  ...forhentet 7800/9110 tickere (2212s, 3.5/s)
+  ...forhentet 7850/9110 tickere (2227s, 3.5/s)
+  ...forhentet 7900/9110 tickere (2241s, 3.5/s)
+  ...forhentet 7950/9110 tickere (2256s, 3.5/s)
+  ...forhentet 8000/9110 tickere (2271s, 3.5/s)
+  ...forhentet 8050/9110 tickere (2285s, 3.5/s)
+  ...forhentet 8100/9110 tickere (2302s, 3.5/s)
+  ...forhentet 8150/9110 tickere (2315s, 3.5/s)
+  ...forhentet 8200/9110 tickere (2329s, 3.5/s)
+  ...forhentet 8250/9110 tickere (2342s, 3.5/s)
+  ...forhentet 8300/9110 tickere (2356s, 3.5/s)
+  ...forhentet 8350/9110 tickere (2371s, 3.5/s)
+  ...forhentet 8400/9110 tickere (2384s, 3.5/s)
+  ...forhentet 8450/9110 tickere (2396s, 3.5/s)
+  ...forhentet 8500/9110 tickere (2409s, 3.5/s)
+  ...forhentet 8550/9110 tickere (2424s, 3.5/s)
+  ...forhentet 8600/9110 tickere (2437s, 3.5/s)
+  ...forhentet 8650/9110 tickere (2450s, 3.5/s)
+  ...forhentet 8700/9110 tickere (2464s, 3.5/s)
+  ...forhentet 8750/9110 tickere (2476s, 3.5/s)
+  ...forhentet 8800/9110 tickere (2490s, 3.5/s)
+  ...forhentet 8850/9110 tickere (2504s, 3.5/s)
+  ...forhentet 8900/9110 tickere (2521s, 3.5/s)
+  ...forhentet 8950/9110 tickere (2534s, 3.5/s)
+  ...forhentet 9000/9110 tickere (2547s, 3.5/s)
+  ...forhentet 9050/9110 tickere (2555s, 3.5/s)
+  ...forhentet 9100/9110 tickere (2559s, 3.6/s)
+  ...forhentet 9110/9110 tickere (2563s, 3.6/s)
+BENCHMARK-DIAGNOSTIK: IWM kurshistorik er None (hentning fejlede helt)
+BENCHMARK-DIAGNOSTIK: SPY kurshistorik er None (hentning fejlede helt)
 
 ==========================================================================================
 VARIANT A_3insidere_30dage: >= 3 insidere / 30 dage
 ==========================================================================================
 Kandidat-klynger (før markedsværdi-filter): 20056
-  ...behandlet 2000/20056 kandidat-signaler (71s)
-  ...behandlet 4000/20056 kandidat-signaler (87s)
-  ...behandlet 6000/20056 kandidat-signaler (87s)
-  ...behandlet 8000/20056 kandidat-signaler (87s)
-  ...behandlet 10000/20056 kandidat-signaler (87s)
-  ...behandlet 12000/20056 kandidat-signaler (87s)
-  ...behandlet 14000/20056 kandidat-signaler (87s)
-  ...behandlet 16000/20056 kandidat-signaler (87s)
-  ...behandlet 18000/20056 kandidat-signaler (87s)
-  ...behandlet 20000/20056 kandidat-signaler (87s)
-  ...behandlet 20056/20056 kandidat-signaler (87s)
-Udeladt — ingen point-in-time markedsværdi kunne fastlægges: 18883
-Udeladt — markedsværdi uden for $100M-$2B-bånd: 556
+  ...behandlet 2000/20056 kandidat-signaler (75s)
+  ...behandlet 4000/20056 kandidat-signaler (91s)
+  ...behandlet 6000/20056 kandidat-signaler (91s)
+  ...behandlet 8000/20056 kandidat-signaler (91s)
+  ...behandlet 10000/20056 kandidat-signaler (92s)
+  ...behandlet 12000/20056 kandidat-signaler (92s)
+  ...behandlet 14000/20056 kandidat-signaler (92s)
+  ...behandlet 16000/20056 kandidat-signaler (92s)
+  ...behandlet 18000/20056 kandidat-signaler (92s)
+  ...behandlet 20000/20056 kandidat-signaler (93s)
+  ...behandlet 20056/20056 kandidat-signaler (93s)
+  DEBUG-EKSEMPEL (dev): {'ticker': 'AAOI', 'signal_date': Timestamp('2016-06-20 00:00:00'), 'entry_date': Timestamp('2016-06-21 00:00:00'), 'exit_date': Timestamp('2016-07-20 00:00:00'), 'entry_price': 10.25, 'exit_price': 11.859999656677246, 'iwm_px_entry': None, 'iwm_px_exit': None, 'iwm_ret': None, 'spy_px_entry': None, 'spy_px_exit': None, 'spy_ret': None}
+  DEBUG-EKSEMPEL (dev): {'ticker': 'AAT', 'signal_date': Timestamp('2011-08-15 00:00:00'), 'entry_date': Timestamp('2011-08-16 00:00:00'), 'exit_date': Timestamp('2011-09-14 00:00:00'), 'entry_price': 19.469999313354492, 'exit_price': 18.989999771118164, 'iwm_px_entry': None, 'iwm_px_exit': None, 'iwm_ret': None, 'spy_px_entry': None, 'spy_px_exit': None, 'spy_ret': None}
+  DEBUG-EKSEMPEL (dev): {'ticker': 'ABCB', 'signal_date': Timestamp('2014-05-20 00:00:00'), 'entry_date': Timestamp('2014-05-21 00:00:00'), 'exit_date': Timestamp('2014-06-19 00:00:00'), 'entry_price': 20.06999969482422, 'exit_price': 21.700000762939453, 'iwm_px_entry': None, 'iwm_px_exit': None, 'iwm_ret': None, 'spy_px_entry': None, 'spy_px_exit': None, 'spy_ret': None}
+Udeladt — ingen point-in-time markedsværdi kunne fastlægges: 18892
+Udeladt — markedsværdi uden for $100M-$2B-bånd: 553
 Udeladt — INTET kursdata (OVERLEVELSESBIAS, resultatet er for optimistisk i dette omfang): 0
-Signaler med fuld markedsværdi+kursdata: 617
+Signaler med fuld markedsværdi+kursdata: 611
   DIAGNOSTIK pr. periode (viser HVOR frafaldet sker, ændrer intet ved reglerne):
     dev: 12632 kandidater -> ingen markedsværdi=12104, uden for bånd=286, intet kursdata=0, OK=242
-    holdout: 7424 kandidater -> ingen markedsværdi=6779, uden for bånd=270, intet kursdata=0, OK=375
+    holdout: 7424 kandidater -> ingen markedsværdi=6788, uden for bånd=267, intet kursdata=0, OK=369
 
 --- UDVIKLINGSPERIODE (2010-2019), sanity only, IKKE besluttende ---
   vs IWM: None
@@ -820,30 +820,33 @@ VARIANT B_2insidere_45dage: >= 2 insidere / 45 dage
 ==========================================================================================
 Kandidat-klynger (før markedsværdi-filter): 35762
   ...behandlet 2000/35762 kandidat-signaler (6s)
-  ...behandlet 4000/35762 kandidat-signaler (12s)
+  ...behandlet 4000/35762 kandidat-signaler (13s)
   ...behandlet 6000/35762 kandidat-signaler (13s)
   ...behandlet 8000/35762 kandidat-signaler (13s)
   ...behandlet 10000/35762 kandidat-signaler (13s)
   ...behandlet 12000/35762 kandidat-signaler (13s)
-  ...behandlet 14000/35762 kandidat-signaler (13s)
-  ...behandlet 16000/35762 kandidat-signaler (13s)
-  ...behandlet 18000/35762 kandidat-signaler (13s)
-  ...behandlet 20000/35762 kandidat-signaler (13s)
-  ...behandlet 22000/35762 kandidat-signaler (13s)
-  ...behandlet 24000/35762 kandidat-signaler (13s)
-  ...behandlet 26000/35762 kandidat-signaler (13s)
-  ...behandlet 28000/35762 kandidat-signaler (13s)
-  ...behandlet 30000/35762 kandidat-signaler (14s)
-  ...behandlet 32000/35762 kandidat-signaler (14s)
-  ...behandlet 34000/35762 kandidat-signaler (14s)
-  ...behandlet 35762/35762 kandidat-signaler (14s)
-Udeladt — ingen point-in-time markedsværdi kunne fastlægges: 33898
-Udeladt — markedsværdi uden for $100M-$2B-bånd: 906
+  ...behandlet 14000/35762 kandidat-signaler (14s)
+  ...behandlet 16000/35762 kandidat-signaler (14s)
+  ...behandlet 18000/35762 kandidat-signaler (14s)
+  ...behandlet 20000/35762 kandidat-signaler (14s)
+  ...behandlet 22000/35762 kandidat-signaler (14s)
+  ...behandlet 24000/35762 kandidat-signaler (15s)
+  ...behandlet 26000/35762 kandidat-signaler (15s)
+  ...behandlet 28000/35762 kandidat-signaler (15s)
+  ...behandlet 30000/35762 kandidat-signaler (15s)
+  ...behandlet 32000/35762 kandidat-signaler (15s)
+  ...behandlet 34000/35762 kandidat-signaler (16s)
+  ...behandlet 35762/35762 kandidat-signaler (16s)
+  DEBUG-EKSEMPEL (dev): {'ticker': 'AAOI', 'signal_date': Timestamp('2016-06-01 00:00:00'), 'entry_date': Timestamp('2016-06-02 00:00:00'), 'exit_date': Timestamp('2016-07-01 00:00:00'), 'entry_price': 10.600000381469727, 'exit_price': 11.220000267028809, 'iwm_px_entry': None, 'iwm_px_exit': None, 'iwm_ret': None, 'spy_px_entry': None, 'spy_px_exit': None, 'spy_ret': None}
+  DEBUG-EKSEMPEL (dev): {'ticker': 'AAT', 'signal_date': Timestamp('2011-12-14 00:00:00'), 'entry_date': Timestamp('2011-12-15 00:00:00'), 'exit_date': Timestamp('2012-01-13 00:00:00'), 'entry_price': 20.170000076293945, 'exit_price': 20.690000534057617, 'iwm_px_entry': None, 'iwm_px_exit': None, 'iwm_ret': None, 'spy_px_entry': None, 'spy_px_exit': None, 'spy_ret': None}
+  DEBUG-EKSEMPEL (dev): {'ticker': 'AAT', 'signal_date': Timestamp('2012-12-11 00:00:00'), 'entry_date': Timestamp('2012-12-12 00:00:00'), 'exit_date': Timestamp('2013-01-10 00:00:00'), 'entry_price': 27.110000610351562, 'exit_price': 28.3799991607666, 'iwm_px_entry': None, 'iwm_px_exit': None, 'iwm_ret': None, 'spy_px_entry': None, 'spy_px_exit': None, 'spy_ret': None}
+Udeladt — ingen point-in-time markedsværdi kunne fastlægges: 33911
+Udeladt — markedsværdi uden for $100M-$2B-bånd: 901
 Udeladt — INTET kursdata (OVERLEVELSESBIAS, resultatet er for optimistisk i dette omfang): 0
-Signaler med fuld markedsværdi+kursdata: 958
+Signaler med fuld markedsværdi+kursdata: 950
   DIAGNOSTIK pr. periode (viser HVOR frafaldet sker, ændrer intet ved reglerne):
-    dev: 22544 kandidater -> ingen markedsværdi=21724, uden for bånd=445, intet kursdata=0, OK=375
-    holdout: 13218 kandidater -> ingen markedsværdi=12174, uden for bånd=461, intet kursdata=0, OK=583
+    dev: 22544 kandidater -> ingen markedsværdi=21725, uden for bånd=444, intet kursdata=0, OK=375
+    holdout: 13218 kandidater -> ingen markedsværdi=12186, uden for bånd=457, intet kursdata=0, OK=575
 
 --- UDVIKLINGSPERIODE (2010-2019), sanity only, IKKE besluttende ---
   vs IWM: None
