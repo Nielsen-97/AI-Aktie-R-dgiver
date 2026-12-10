@@ -381,16 +381,38 @@ def shares_outstanding_at(ticker, cik, date):
 _price_cache = {}
 
 
-def _price_history(ticker):
+def _price_history(ticker, log_errors=False):
     if ticker not in _price_cache:
         try:
             h = yf.Ticker(ticker).history(period="max", auto_adjust=False)
             if not h.empty and getattr(h.index, "tz", None) is not None:
                 h.index = h.index.tz_localize(None)
             _price_cache[ticker] = h if not h.empty else None
-        except Exception:
+        except Exception as e:
+            if log_errors:
+                print(f"  FEJL ved kurshentning for {ticker}: {type(e).__name__}: {e}")
             _price_cache[ticker] = None
     return _price_cache[ticker]
+
+
+def fetch_benchmark_with_retries(ticker, attempts=3, delay_sec=5):
+    """Benchmark-tickere (IWM/SPY) er KRITISKE — ALLE records' excess-return afhænger af
+    dem, i modsætning til almindelige kandidat-tickere hvor nogle fejl er FORVENTEDE og
+    allerede talt via udelukkelses-tællerne. Den femte rigtige kørsel viste at IWM og SPY
+    begge fejlede HELT STILLE (ingen "possibly delisted", ingen fejlmeddelelse overhovedet
+    — _price_history's brede except Exception slugte den rigtige fejl) — og de var de
+    SIDSTE 2 af 9110 tickere i forhentningslisten, efter ~40 minutters sammenhængende
+    parallel belastning af Yahoo's endpoint. Hentes derfor FØRST, sekventielt, uden for
+    den store parallelle byrde, med retries og synlig fejl-logging."""
+    for attempt in range(1, attempts + 1):
+        _price_cache.pop(ticker, None)  # tvungent gen-forsøg, ikke bare læs en tom cache
+        h = _price_history(ticker, log_errors=True)
+        if h is not None:
+            return h
+        if attempt < attempts:
+            print(f"  Forsøg {attempt}/{attempts} for {ticker} fejlede, forsøger igen om {delay_sec}s...")
+            time.sleep(delay_sec)
+    return None
 
 
 def price_at_or_before(ticker, date):
@@ -657,15 +679,15 @@ def main():
         print(f"  {variant_navn}: {len(candidates)} kandidat-klynger, "
               f"{candidates['ticker'].nunique() if len(candidates) else 0} unikke tickere")
 
-    pairs = [(t, c) for t, c in ticker_cik_map.items()] + [("IWM", None), ("SPY", None)]
-    print(f"\nForhenter kurs + udestående aktier PARALLELT for {len(pairs)} unikke tickere "
-          f"(inkl. benchmarks)...")
+    print("\nHenter benchmark-kurshistorik (IWM, SPY) FØRST, sekventielt med retries — "
+          "se fetch_benchmark_with_retries' docstring for hvorfor.")
+    for bm in ("IWM", "SPY"):
+        fetch_benchmark_with_retries(bm)
+
+    pairs = [(t, c) for t, c in ticker_cik_map.items()]
+    print(f"\nForhenter kurs + udestående aktier PARALLELT for {len(pairs)} unikke kandidat-tickere...")
     prefetch_tickers(pairs)
 
-    # MIDLERTIDIG DIAGNOSTIK — tilføjet fordi den fjerde rigtige kørsel viste 0 brugbare
-    # benchmark-sammenligninger for UDVIKLINGSPERIODEN, selvom 242/375 signaler havde fuld
-    # markedsværdi+kursdata. Viser om IWM/SPY's eget kursdata overhovedet dækker perioden,
-    # i stedet for at gætte på årsagen. Ændrer intet ved beregningerne.
     for bm in ("IWM", "SPY"):
         h = _price_cache.get(bm)
         if h is None:
