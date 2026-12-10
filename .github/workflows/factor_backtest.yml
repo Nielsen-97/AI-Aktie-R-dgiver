@@ -33,6 +33,7 @@ jobs:
 
       - name: Kør 10-års faktor-backtest
         run: |
+          set -o pipefail
           python "factor_backtest_2026-12.py" 2>&1 | tee factor_backtest_report_2026-12.txt
 
       - name: Gem rapport som artifact

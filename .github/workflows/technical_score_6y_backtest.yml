@@ -40,6 +40,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_ACTIONS: "true"
         run: |
+          set -o pipefail
           python technical_score_6y_backtest_2026-12.py 2>&1 | tee technical_score_6y_report_2026-12.txt
 
       - name: Upload rå konsol-output som artifact

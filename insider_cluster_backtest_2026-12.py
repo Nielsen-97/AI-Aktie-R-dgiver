@@ -132,7 +132,10 @@ SEC_BASE = "https://www.sec.gov"
 INSIDER_DATASETS_PAGE = f"{SEC_BASE}/data-research/sec-markets-data/insider-transactions-data-sets"
 SEC_XBRL_BASE = "https://data.sec.gov/api/xbrl/companyconcept"
 
-SEC_CONTACT_EMAIL = os.getenv("SEC_CONTACT_EMAIL", "ai-aktie-raadgiver-research placeholder@example.com")
+SEC_CONTACT_EMAIL = os.getenv("SEC_CONTACT_EMAIL") or "ai-aktie-raadgiver-research placeholder@example.com"
+# NB: en manglende GitHub Secret giver en TOM STRENG i miljøvariablen (ikke "ikke sat"),
+# så os.getenv(..., default) alene ville stille returnere "" — bekræftet som den reelle
+# årsag til en 403 Forbidden fra SEC i den første rigtige dev-kørsel (tomt User-Agent-felt).
 SEC_USER_AGENT = f"AI-Aktie-Raadgiver insider-cluster-research ({SEC_CONTACT_EMAIL})"
 SEC_MIN_INTERVAL = 0.15  # ~6.7 req/sek — under SEC's 10/sek-grænse med margin
 

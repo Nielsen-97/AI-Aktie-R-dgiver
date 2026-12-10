@@ -45,6 +45,7 @@ jobs:
           KOER_HOLDOUT: ${{ github.event.inputs.koer_holdout }}
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
         run: |
+          set -o pipefail
           python "insider_cluster_backtest_2026-12.py" 2>&1 | tee insider_cluster_report_2026-12.txt
 
       - name: Gem rapport som artifact

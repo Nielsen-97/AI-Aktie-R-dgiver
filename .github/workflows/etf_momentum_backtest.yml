@@ -33,6 +33,7 @@ jobs:
 
       - name: Kør 15-års ETF-momentum-backtest
         run: |
+          set -o pipefail
           python "etf_momentum_backtest_2026-12.py" 2>&1 | tee etf_momentum_backtest_report_2026-12.txt
 
       - name: Gem rapport som artifact
