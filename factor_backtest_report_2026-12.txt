@@ -1,0 +1,323 @@
+Henter 10 års historik for 87 aktier + SPY...
+[1/88] henter AAPL...
+[2/88] henter ABBV...
+[3/88] henter ADBE...
+[4/88] henter AMAT...
+[5/88] henter AMD...
+[6/88] henter AMGN...
+[7/88] henter AMZN...
+[8/88] henter AXP...
+[9/88] henter BAC...
+[10/88] henter BKNG...
+[11/88] henter BLK...
+[12/88] henter BMY...
+[13/88] henter CAT...
+[14/88] henter CL...
+[15/88] henter CMCSA...
+[16/88] henter CMG...
+[17/88] henter COF...
+[18/88] henter COLO-B.CO...
+[19/88] henter COP...
+[20/88] henter COST...
+[21/88] henter CRM...
+[22/88] henter CRWD...
+[23/88] henter CVX...
+[24/88] henter DE...
+[25/88] henter DIS...
+[26/88] henter DSV.CO...
+[27/88] henter EOG...
+[28/88] henter GE...
+[29/88] henter GILD...
+[30/88] henter GOOGL...
+[31/88] henter GS...
+[32/88] henter HD...
+[33/88] henter HON...
+[34/88] henter INTC...
+[35/88] henter ISRG...
+[36/88] henter JNJ...
+[37/88] henter JPM...
+[38/88] henter KLAC...
+[39/88] henter KMB...
+[40/88] henter KO...
+[41/88] henter LLY...
+[42/88] henter LMT...
+[43/88] henter LRCX...
+[44/88] henter MA...
+[45/88] henter MAERSK-B.CO...
+[46/88] henter MCD...
+[47/88] henter MDLZ...
+[48/88] henter META...
+[49/88] henter MMM...
+[50/88] henter MO...
+[51/88] henter MRK...
+[52/88] henter MS...
+[53/88] henter MSFT...
+[54/88] henter NFLX...
+[55/88] henter NKE...
+[56/88] henter NOVO-B.CO...
+[57/88] henter NOW...
+[58/88] henter NVDA...
+[59/88] henter ORCL...
+[60/88] henter PANW...
+[61/88] henter PEP...
+[62/88] henter PFE...
+[63/88] henter PG...
+[64/88] henter PLTR...
+[65/88] henter PNDORA.CO...
+[66/88] henter PSX...
+[67/88] henter PYPL...
+[68/88] henter QCOM...
+[69/88] henter REGN...
+[70/88] henter RTX...
+[71/88] henter SBUX...
+[72/88] henter SCHW...
+[73/88] henter SLB...
+[74/88] henter SNOW...
+[75/88] henter T...
+[76/88] henter TGT...
+[77/88] henter TMO...
+[78/88] henter TMUS...
+[79/88] henter TRYG.CO...
+[80/88] henter TSLA...
+[81/88] henter TXN...
+[82/88] henter UNH...
+[83/88] henter UPS...
+[84/88] henter V...
+[85/88] henter WFC...
+[86/88] henter WMT...
+[87/88] henter XOM...
+[88/88] henter SPY...
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/factor_backtest_2026-12.py:244: RuntimeWarning: Mean of empty slice
+  sma = np.nanmean(window, axis=0)
+/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/factor_backtest_2026-12.py:244: RuntimeWarning: Mean of empty slice
+  sma = np.nanmean(window, axis=0)
+/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/factor_backtest_2026-12.py:244: RuntimeWarning: Mean of empty slice
+  sma = np.nanmean(window, axis=0)
+/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/factor_backtest_2026-12.py:244: RuntimeWarning: Mean of empty slice
+  sma = np.nanmean(window, axis=0)
+/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/factor_backtest_2026-12.py:244: RuntimeWarning: Mean of empty slice
+  sma = np.nanmean(window, axis=0)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+Hentet: 88 af 88 (fejlede: [])
+Prispanel: 2512 handelsdage × 87 aktier (2016-12-12 → 2026-12-09)
+
+No-lookahead selvtest...
+No-lookahead selvtest bestået.
+
+==========================================================================================
+mom_12_1 (monthly)
+==========================================================================================
+Decil-størrelse: gns 8.6, min 8 (n=108 perioder)
+TOP-DECIL  n=927 (108 datoer) · snit/periode +1.026% · annualiseret excess +13.03% · t=1.76
+           år positive: 8/10 (2022 positiv: True) · OOS-retning holder: True (H1 1.056% → H2 0.999%)
+           pr. år: {2017: 8.564, 2018: 0.437, 2019: 0.405, 2020: 3.6, 2021: -1.278, 2022: 1.398, 2023: 0.321, 2024: 1.495, 2025: -0.168, 2026: 2.575}
+           (a) excess>=4%: True · (b) år-krav: True · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode +0.317% · annualiseret +3.88% · t=0.6
+
+==========================================================================================
+mom_12_1 (weekly)
+==========================================================================================
+Decil-størrelse: gns 8.6, min 8 (n=469 perioder)
+TOP-DECIL  n=4025 (469 datoer) · snit/periode +0.056% · annualiseret excess +2.95% · t=0.45
+           år positive: 6/10 (2022 positiv: True) · OOS-retning holder: True (H1 0.042% → H2 0.068%)
+           pr. år: {2017: 0.311, 2018: -0.17, 2019: 0.012, 2020: 0.508, 2021: -0.489, 2022: 0.417, 2023: -0.228, 2024: 0.127, 2025: -0.218, 2026: 0.53}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode -0.226% · annualiseret -11.09% · t=-1.79
+
+==========================================================================================
+mom_12_1+SMA200 (monthly)
+==========================================================================================
+Decil-størrelse: gns 5.6, min 1 (n=108 perioder)
+TOP-DECIL  n=600 (108 datoer) · snit/periode +1.172% · annualiseret excess +15.01% · t=1.69
+           år positive: 8/10 (2022 positiv: True) · OOS-retning holder: True (H1 1.139% → H2 1.208%)
+           pr. år: {2017: 8.211, 2018: -0.551, 2019: 0.902, 2020: 5.615, 2021: -1.533, 2022: 1.294, 2023: 0.8, 2024: 1.35, 2025: 0.654, 2026: 1.992}
+           (a) excess>=4%: True · (b) år-krav: True · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode +0.676% · annualiseret +8.42% · t=1.5
+
+==========================================================================================
+mom_12_1+SMA200 (weekly)
+==========================================================================================
+Decil-størrelse: gns 5.6, min 1 (n=468 perioder)
+TOP-DECIL  n=2638 (468 datoer) · snit/periode -0.008% · annualiseret excess -0.43% · t=-0.06
+           år positive: 6/10 (2022 positiv: True) · OOS-retning holder: False (H1 0.025% → H2 -0.044%)
+           pr. år: {2017: 0.63, 2018: -0.41, 2019: 0.099, 2020: 0.775, 2021: -0.57, 2022: 0.39, 2023: -0.27, 2024: 0.302, 2025: -0.479, 2026: 0.216}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: False
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode -0.165% · annualiseret -8.24% · t=-1.57
+
+==========================================================================================
+mom_6_1 (monthly)
+==========================================================================================
+Decil-størrelse: gns 8.6, min 8 (n=114 perioder)
+TOP-DECIL  n=981 (114 datoer) · snit/periode +0.901% · annualiseret excess +11.36% · t=1.72
+           år positive: 8/10 (2022 positiv: True) · OOS-retning holder: True (H1 0.989% → H2 0.82%)
+           pr. år: {2017: 1.677, 2018: 0.366, 2019: 0.086, 2020: 3.609, 2021: -0.809, 2022: 2.415, 2023: 1.253, 2024: 0.581, 2025: 0.907, 2026: -0.719}
+           (a) excess>=4%: True · (b) år-krav: True · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode +0.429% · annualiseret +5.27% · t=0.82
+
+==========================================================================================
+mom_6_1 (weekly)
+==========================================================================================
+Decil-størrelse: gns 8.6, min 8 (n=495 perioder)
+TOP-DECIL  n=4259 (495 datoer) · snit/periode -0.013% · annualiseret excess -0.65% · t=-0.11
+           år positive: 6/10 (2022 positiv: True) · OOS-retning holder: False (H1 0.013% → H2 -0.036%)
+           pr. år: {2017: 0.221, 2018: 0.017, 2019: -0.198, 2020: 0.648, 2021: -0.524, 2022: 0.171, 2023: -0.183, 2024: -0.142, 2025: 0.013, 2026: 0.006}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: False
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode -0.156% · annualiseret -7.80% · t=-1.32
+
+==========================================================================================
+mom_6_1+SMA200 (monthly)
+==========================================================================================
+Decil-størrelse: gns 5.6, min 1 (n=111 perioder)
+TOP-DECIL  n=620 (111 datoer) · snit/periode +1.097% · annualiseret excess +13.98% · t=1.8
+           år positive: 9/10 (2022 positiv: True) · OOS-retning holder: True (H1 1.093% → H2 1.101%)
+           pr. år: {2017: 2.331, 2018: 0.116, 2019: 0.647, 2020: 3.781, 2021: -0.704, 2022: 3.164, 2023: 1.319, 2024: 0.122, 2025: 2.039, 2026: 0.29}
+           (a) excess>=4%: True · (b) år-krav: True · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode +0.205% · annualiseret +2.49% · t=0.5
+
+==========================================================================================
+mom_6_1+SMA200 (weekly)
+==========================================================================================
+Decil-størrelse: gns 5.7, min 1 (n=479 perioder)
+TOP-DECIL  n=2714 (479 datoer) · snit/periode +0.044% · annualiseret excess +2.34% · t=0.33
+           år positive: 6/10 (2022 positiv: True) · OOS-retning holder: False (H1 0.1% → H2 -0.018%)
+           pr. år: {2017: 0.15, 2018: 0.036, 2019: -0.018, 2020: 0.801, 2021: -0.436, 2022: 0.293, 2023: -0.117, 2024: -0.182, 2025: 0.087, 2026: 0.156}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: False
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode -0.195% · annualiseret -9.64% · t=-2.01
+
+==========================================================================================
+low_vol_60d (monthly)
+==========================================================================================
+Decil-størrelse: gns 8.6, min 8 (n=117 perioder)
+TOP-DECIL  n=1011 (117 datoer) · snit/periode -0.424% · annualiseret excess -4.98% · t=-1.16
+           år positive: 4/10 (2022 positiv: True) · OOS-retning holder: True (H1 -0.207% → H2 -0.621%)
+           pr. år: {2017: -0.421, 2018: 1.127, 2019: 0.416, 2020: -1.625, 2021: -0.474, 2022: 0.302, 2023: -0.942, 2024: -1.43, 2025: -1.182, 2026: 0.217}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode +1.403% · annualiseret +18.19% · t=2.06
+
+==========================================================================================
+low_vol_60d (weekly)
+==========================================================================================
+Decil-størrelse: gns 8.6, min 8 (n=509 perioder)
+TOP-DECIL  n=4397 (509 datoer) · snit/periode -0.387% · annualiseret excess -18.27% · t=-4.49
+           år positive: 0/10 (2022 positiv: False) · OOS-retning holder: True (H1 -0.324% → H2 -0.445%)
+           pr. år: {2017: -0.31, 2018: -0.154, 2019: -0.334, 2020: -0.418, 2021: -0.472, 2022: -0.002, 2023: -0.678, 2024: -0.556, 2025: -0.737, 2026: -0.148}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<</opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/factor_backtest_2026-12.py:244: RuntimeWarning: Mean of empty slice
+  sma = np.nanmean(window, axis=0)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/factor_backtest_2026-12.py:244: RuntimeWarning: Mean of empty slice
+  sma = np.nanmean(window, axis=0)
+/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/factor_backtest_2026-12.py:244: RuntimeWarning: Mean of empty slice
+  sma = np.nanmean(window, axis=0)
+/home/runner/work/AI-Aktie-R-dgiver/AI-Aktie-R-dgiver/factor_backtest_2026-12.py:244: RuntimeWarning: Mean of empty slice
+  sma = np.nanmean(window, axis=0)
+
+BUND-DECIL (reference) snit/periode +0.049% · annualiseret +2.60% · t=0.35
+
+==========================================================================================
+low_vol_60d+SMA200 (monthly)
+==========================================================================================
+Decil-størrelse: gns 5.6, min 1 (n=111 perioder)
+TOP-DECIL  n=622 (111 datoer) · snit/periode -0.608% · annualiseret excess -7.06% · t=-1.63
+           år positive: 4/10 (2022 positiv: True) · OOS-retning holder: True (H1 -0.307% → H2 -0.935%)
+           pr. år: {2017: -1.663, 2018: 1.371, 2019: 0.236, 2020: -1.759, 2021: -0.837, 2022: 0.173, 2023: -1.25, 2024: -1.096, 2025: -1.709, 2026: 0.394}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode +1.797% · annualiseret +23.83% · t=2.34
+
+==========================================================================================
+low_vol_60d+SMA200 (weekly)
+==========================================================================================
+Decil-størrelse: gns 5.7, min 1 (n=479 perioder)
+TOP-DECIL  n=2717 (479 datoer) · snit/periode -0.421% · annualiseret excess -19.71% · t=-4.97
+           år positive: 1/10 (2022 positiv: True) · OOS-retning holder: True (H1 -0.355% → H2 -0.496%)
+           pr. år: {2017: -0.549, 2018: -0.064, 2019: -0.381, 2020: -0.489, 2021: -0.546, 2022: 0.089, 2023: -0.714, 2024: -0.597, 2025: -0.734, 2026: -0.035}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode +0.111% · annualiseret +5.95% · t=0.71
+
+==========================================================================================
+reversal_1m (monthly)
+==========================================================================================
+Decil-størrelse: gns 8.6, min 8 (n=119 perioder)
+TOP-DECIL  n=1026 (119 datoer) · snit/periode -0.157% · annualiseret excess -1.87% · t=-0.36
+           år positive: 3/10 (2022 positiv: True) · OOS-retning holder: True (H1 -0.104% → H2 -0.205%)
+           pr. år: {2017: -0.605, 2018: 0.626, 2019: -0.146, 2020: -0.447, 2021: -0.726, 2022: 0.523, 2023: 2.272, 2024: -1.141, 2025: -1.714, 2026: -0.199}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode +0.735% · annualiseret +9.19% · t=1.57
+
+==========================================================================================
+reversal_1m (weekly)
+==========================================================================================
+Decil-størrelse: gns 8.6, min 8 (n=517 perioder)
+TOP-DECIL  n=4457 (517 datoer) · snit/periode -0.119% · annualiseret excess -6.03% · t=-1.17
+           år positive: 3/10 (2022 positiv: True) · OOS-retning holder: True (H1 -0.118% → H2 -0.121%)
+           pr. år: {2017: -0.293, 2018: -0.399, 2019: -0.088, 2020: 0.29, 2021: -0.215, 2022: 0.014, 2023: -0.18, 2024: -0.303, 2025: -0.08, 2026: 0.046}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode -0.138% · annualiseret -6.91% · t=-1.37
+
+==========================================================================================
+reversal_1m+SMA200 (monthly)
+==========================================================================================
+Decil-størrelse: gns 5.6, min 1 (n=111 perioder)
+TOP-DECIL  n=622 (111 datoer) · snit/periode -0.003% · annualiseret excess -0.03% · t=-0.01
+           år positive: 5/10 (2022 positiv: True) · OOS-retning holder: False (H1 0.532% → H2 -0.584%)
+           pr. år: {2017: 0.2, 2018: 0.142, 2019: -0.613, 2020: 2.36, 2021: -0.22, 2022: 2.883, 2023: 0.764, 2024: -0.645, 2025: -1.78, 2026: -2.134}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: False
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode +0.684% · annualiseret +8.53% · t=1.25
+
+==========================================================================================
+reversal_1m+SMA200 (weekly)
+==========================================================================================
+Decil-størrelse: gns 5.7, min 1 (n=479 perioder)
+TOP-DECIL  n=2717 (479 datoer) · snit/periode -0.136% · annualiseret excess -6.81% · t=-1.33
+           år positive: 3/10 (2022 positiv: True) · OOS-retning holder: True (H1 -0.078% → H2 -0.2%)
+           pr. år: {2017: 0.25, 2018: -0.176, 2019: 0.042, 2020: -0.305, 2021: -0.068, 2022: 0.294, 2023: -0.284, 2024: -0.241, 2025: -0.423, 2026: -0.041}
+           (a) excess>=4%: False · (b) år-krav: False · (c) t>=3.0: False · (d) OOS: True
+           >>> IKKE PROMISING <<<
+BUND-DECIL (reference) snit/periode +0.007% · annualiseret +0.39% · t=0.06
+
+
+==========================================================================================
+SAMLET OVERSIGT — ALLE 16 VARIANTER (ikke kun vinderne)
+==========================================================================================
+Variant                           AnnExcess   t-stat   År+/tot   2022+   OOS  MinDecil       Resultat
+mom_12_1 (monthly)                   13.03%     1.76    8/10      True  True         8            nej
+mom_12_1 (weekly)                     2.95%     0.45    6/10      True  True         8            nej
+mom_12_1+SMA200 (monthly)            15.01%     1.69    8/10      True  True         1            nej
+mom_12_1+SMA200 (weekly)             -0.43%    -0.06    6/10      True False         1            nej
+mom_6_1 (monthly)                    11.36%     1.72    8/10      True  True         8            nej
+mom_6_1 (weekly)                     -0.65%    -0.11    6/10      True False         8            nej
+mom_6_1+SMA200 (monthly)             13.98%      1.8    9/10      True  True         1            nej
+mom_6_1+SMA200 (weekly)               2.34%     0.33    6/10      True False         1            nej
+low_vol_60d (monthly)                -4.98%    -1.16    4/10      True  True         8            nej
+low_vol_60d (weekly)                -18.27%    -4.49    0/10     False  True         8            nej
+low_vol_60d+SMA200 (monthly)         -7.06%    -1.63    4/10      True  True         1            nej
+low_vol_60d+SMA200 (weekly)         -19.71%    -4.97    1/10      True  True         1            nej
+reversal_1m (monthly)                -1.87%    -0.36    3/10      True  True         8            nej
+reversal_1m (weekly)                 -6.03%    -1.17    3/10      True  True         8            nej
+reversal_1m+SMA200 (monthly)         -0.03%    -0.01    5/10      True False         1            nej
+reversal_1m+SMA200 (weekly)          -6.81%    -1.33    3/10      True  True         1            nej
+
+KONKLUSION: 0 af 16 varianter opfylder ALLE fire pre-registrerede krav.
+Ingen variant er 'promising' efter den skærpede t>=3.0-grænse og de øvrige krav.
