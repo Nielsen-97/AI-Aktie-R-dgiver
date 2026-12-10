@@ -1,0 +1,63 @@
+name: AI Aktie Rådgiver — Insiderklynge-Backtest (manuel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      koer_holdout:
+        description: "Kør hold-out (2020→i dag)? KUN 'true' når dev-perioden er godkendt — hold-out må kun køres ÉN gang."
+        required: true
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  insider-cluster-backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    permissions:
+      contents: write
+
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installer afhængigheder
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Kør insiderklynge-backtest
+        env:
+          KOER_HOLDOUT: ${{ github.event.inputs.koer_holdout }}
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+        run: |
+          python "insider_cluster_backtest_2026-12.py" 2>&1 | tee insider_cluster_report_2026-12.txt
+
+      - name: Gem rapport som artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: insider-cluster-backtest-report
+          path: insider_cluster_report_2026-12.txt
+          retention-days: 90
+
+      - name: Commit rapport til repository
+        run: |
+          git config user.name  "AI Aktie Bot"
+          git config user.email "bot@ai-aktie-raadgiver.dk"
+          git add insider_cluster_report_2026-12.txt
+          git diff --staged --quiet || git commit -m "📊 Insiderklynge-backtest (koer_holdout=${{ github.event.inputs.koer_holdout }}) $(date +'%Y-%m-%d %H:%M UTC')"
+          git push
