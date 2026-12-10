@@ -114,10 +114,12 @@ ANDRE EKSPLICITTE FLAG
   tidsmæssigt separeret begivenhed, >=90 dage mellem signaler pr.
   ticker).
 """
+import concurrent.futures
 import json
 import math
 import os
 import re
+import threading
 import time
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -163,16 +165,22 @@ MIN_SIGNALS_HOLDOUT = 100
 # SEC EDGAR — rate-begrænset hentning + defensiv kolonne-matching
 # ─────────────────────────────────────────────────────────────
 _last_sec_request = [0.0]
+_sec_rate_lock = threading.Lock()
+# NB: lås om hele hent+opdater-sekvensen, nødvendig fordi forhentningen (prefetch_tickers)
+# kalder _sec_get PARALLELT fra flere tråde (SEC XBRL-fallback) — uden lås kunne to tråde
+# begge bestå "elapsed < SEC_MIN_INTERVAL"-tjekket og skyde samtidigt, hvilket ville
+# overtræde SEC's 10 req/sek-grænse i bursts.
 
 
 def _sec_get(url, **kwargs):
-    elapsed = time.time() - _last_sec_request[0]
-    if elapsed < SEC_MIN_INTERVAL:
-        time.sleep(SEC_MIN_INTERVAL - elapsed)
-    headers = {"User-Agent": SEC_USER_AGENT, "Accept-Encoding": "gzip, deflate"}
-    headers.update(kwargs.pop("headers", {}))
-    r = requests.get(url, headers=headers, timeout=30, **kwargs)
-    _last_sec_request[0] = time.time()
+    with _sec_rate_lock:
+        elapsed = time.time() - _last_sec_request[0]
+        if elapsed < SEC_MIN_INTERVAL:
+            time.sleep(SEC_MIN_INTERVAL - elapsed)
+        headers = {"User-Agent": SEC_USER_AGENT, "Accept-Encoding": "gzip, deflate"}
+        headers.update(kwargs.pop("headers", {}))
+        r = requests.get(url, headers=headers, timeout=30, **kwargs)
+        _last_sec_request[0] = time.time()
     r.raise_for_status()
     return r
 
@@ -333,22 +341,30 @@ def _yf_shares_outstanding_at(ticker, date):
     return float(eligible.iloc[-1])
 
 
+_xbrl_cache = {}  # cik -> flad liste af facts (hentes ÉN gang pr. CIK, filtreres pr. dato lokalt)
+
+
 def _sec_xbrl_shares_outstanding_at(cik, date):
-    try:
-        cik_padded = str(int(cik)).zfill(10)
-        url = f"{SEC_XBRL_BASE}/CIK{cik_padded}/dei/EntityCommonStockSharesOutstanding.json"
-        data = _sec_get(url).json()
-    except Exception:
-        return None
+    cik_key = int(cik)
+    if cik_key not in _xbrl_cache:
+        try:
+            cik_padded = str(cik_key).zfill(10)
+            url = f"{SEC_XBRL_BASE}/CIK{cik_padded}/dei/EntityCommonStockSharesOutstanding.json"
+            data = _sec_get(url).json()
+            facts = []
+            for unit_facts in data.get("units", {}).values():
+                facts.extend(unit_facts)
+            _xbrl_cache[cik_key] = facts
+        except Exception:
+            _xbrl_cache[cik_key] = []
     best_val, best_end = None, None
-    for facts in data.get("units", {}).values():
-        for fact in facts:
-            end = fact.get("end")
-            if not end:
-                continue
-            end_date = pd.Timestamp(end)
-            if end_date <= date and (best_end is None or end_date > best_end):
-                best_end, best_val = end_date, fact.get("val")
+    for fact in _xbrl_cache[cik_key]:
+        end = fact.get("end")
+        if not end:
+            continue
+        end_date = pd.Timestamp(end)
+        if end_date <= date and (best_end is None or end_date > best_end):
+            best_end, best_val = end_date, fact.get("val")
     return float(best_val) if best_val is not None else None
 
 
@@ -407,6 +423,49 @@ def entry_exit_prices(ticker, signal_date):
 
 
 # ─────────────────────────────────────────────────────────────
+# PARALLEL FORHENTNING — RETTET efter første rigtige kørsel (se commit-besked)
+# ─────────────────────────────────────────────────────────────
+# Den første rigtige kørsel mod ægte SEC-data viste at SEC-delen (403-fix) virkede
+# fint (alle 67 kvartaler hentet på <2 minutter), men blev AFBRUDT af 120-min-
+# jobtimeout under den SEKVENTIELLE per-ticker yfinance-hentning: 2 timer nåede
+# kun alfabetisk til "SC*", bl.a. fordi yfinance's "possibly delisted"-fejl hver
+# tager flere sekunder (intern retry/backoff), og hele SEC Form-4-universet
+# (ufiltreret på markedsværdi FØR denne hentning) indeholder tusinder af
+# distinkte tickere. Rettelsen er at hente kurshistorik + udestående aktier
+# PARALLELT (I/O-bundet arbejde — GIL frigives under netværkskald) i stedet for
+# sekventielt, med fremdrifts-logging så en evt. fortsat langsom kørsel er
+# diagnosticerbar i stedet for stille i 2 timer. _price_cache/_shares_cache
+# har DISTINKTE nøgler pr. ticker — ingen race condition ved samtidig skrivning.
+def _warm_ticker_cache(ticker, cik):
+    _price_history(ticker)
+    if cik is not None:
+        now = pd.Timestamp.now()
+        val = _yf_shares_outstanding_at(ticker, now)
+        if val is None or val <= 0:
+            _sec_xbrl_shares_outstanding_at(cik, now)
+    return ticker
+
+
+def prefetch_tickers(ticker_cik_pairs, max_workers=12):
+    to_fetch = [(t, c) for t, c in ticker_cik_pairs if t not in _price_cache]
+    total = len(to_fetch)
+    if total == 0:
+        print("  (alle tickere allerede i cache, ingen forhentning nødvendig)")
+        return
+    start = time.time()
+    done = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futures = [pool.submit(_warm_ticker_cache, t, c) for t, c in to_fetch]
+        for fut in concurrent.futures.as_completed(futures):
+            fut.result()  # lad en uventet fejl boble op i stedet for at forsvinde stille
+            done += 1
+            if done % 50 == 0 or done == total:
+                elapsed = time.time() - start
+                rate = done / elapsed if elapsed > 0 else 0.0
+                print(f"  ...forhentet {done}/{total} tickere ({elapsed:.0f}s, {rate:.1f}/s)")
+
+
+# ─────────────────────────────────────────────────────────────
 # KLYNGE-ROBUST SE (CR1-sandwich) — samme implementering som tidligere scripts
 # ─────────────────────────────────────────────────────────────
 def cluster_robust_mean_se(values, cluster_ids):
@@ -432,8 +491,12 @@ def build_signal_records(candidate_signals):
     excluded_no_mcap = 0
     excluded_outside_band = 0
     excluded_no_price = 0
+    total = len(candidate_signals)
+    start = time.time()
 
-    for _, row in candidate_signals.iterrows():
+    for i, (_, row) in enumerate(candidate_signals.iterrows(), start=1):
+        if i % 2000 == 0 or i == total:
+            print(f"  ...behandlet {i}/{total} kandidat-signaler ({time.time() - start:.0f}s)")
         ticker, cik, sig_date = row["ticker"], row["issuer_cik"], row["signal_date"]
 
         price_for_mcap = price_at_or_before(ticker, sig_date)
@@ -545,10 +608,27 @@ def main():
     raw = build_raw_purchase_dataset(start_year=2010)
     print(f"Rå P-kode-filinger: {len(raw)} rækker, {raw['issuer_ticker'].nunique()} unikke tickere")
 
+    print("\nDetekterer kandidat-klynger (begge varianter, ren pandas, intet netværk)...")
+    candidates_by_variant = {}
+    ticker_cik_map = {}
+    for variant_navn, params in VARIANTS.items():
+        candidates = detect_all_signals(raw, params["min_insiders"], params["window_days"])
+        candidates_by_variant[variant_navn] = candidates
+        if len(candidates):
+            for _, r in candidates[["ticker", "issuer_cik"]].drop_duplicates().iterrows():
+                ticker_cik_map[r["ticker"]] = r["issuer_cik"]
+        print(f"  {variant_navn}: {len(candidates)} kandidat-klynger, "
+              f"{candidates['ticker'].nunique() if len(candidates) else 0} unikke tickere")
+
+    pairs = [(t, c) for t, c in ticker_cik_map.items()] + [("IWM", None), ("SPY", None)]
+    print(f"\nForhenter kurs + udestående aktier PARALLELT for {len(pairs)} unikke tickere "
+          f"(inkl. benchmarks)...")
+    prefetch_tickers(pairs)
+
     alle_resultater = {}
     for variant_navn, params in VARIANTS.items():
         print(f"\n{'='*90}\nVARIANT {variant_navn}: >= {params['min_insiders']} insidere / {params['window_days']} dage\n{'='*90}")
-        candidates = detect_all_signals(raw, params["min_insiders"], params["window_days"])
+        candidates = candidates_by_variant[variant_navn]
         print(f"Kandidat-klynger (før markedsværdi-filter): {len(candidates)}")
 
         records, exclusions = build_signal_records(candidates)
