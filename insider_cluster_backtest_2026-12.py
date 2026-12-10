@@ -486,11 +486,25 @@ def cluster_robust_mean_se(values, cluster_ids):
 # ─────────────────────────────────────────────────────────────
 # OPBYGNING AF ENKELTE SIGNALER (markedsværdi-filter + entry/exit + omkostning)
 # ─────────────────────────────────────────────────────────────
+def _periode_for(sig_date):
+    """DIAGNOSTIK — tagger kun hvilken periode en kandidat-dato falder i, for at vise
+    HVOR frafaldet sker (f.eks. om det koncentreres i udviklingsperioden). Rører intet
+    ved selve beslutningsreglen eller hvilke rækker der inkluderes/udelukkes."""
+    if DEV_START <= sig_date <= DEV_END:
+        return "dev"
+    if sig_date >= HOLDOUT_START:
+        return "holdout"
+    return "andet"
+
+
 def build_signal_records(candidate_signals):
     rows = []
     excluded_no_mcap = 0
     excluded_outside_band = 0
     excluded_no_price = 0
+    per_periode = {"dev": {"kandidater": 0, "no_mcap": 0, "outside_band": 0, "no_price": 0, "ok": 0},
+                   "holdout": {"kandidater": 0, "no_mcap": 0, "outside_band": 0, "no_price": 0, "ok": 0},
+                   "andet": {"kandidater": 0, "no_mcap": 0, "outside_band": 0, "no_price": 0, "ok": 0}}
     total = len(candidate_signals)
     start = time.time()
 
@@ -498,25 +512,32 @@ def build_signal_records(candidate_signals):
         if i % 2000 == 0 or i == total:
             print(f"  ...behandlet {i}/{total} kandidat-signaler ({time.time() - start:.0f}s)")
         ticker, cik, sig_date = row["ticker"], row["issuer_cik"], row["signal_date"]
+        periode = _periode_for(sig_date)
+        per_periode[periode]["kandidater"] += 1
 
         price_for_mcap = price_at_or_before(ticker, sig_date)
         shares, shares_source = shares_outstanding_at(ticker, cik, sig_date)
         if price_for_mcap is None or shares is None:
             excluded_no_mcap += 1
+            per_periode[periode]["no_mcap"] += 1
             continue
         mcap = price_for_mcap * shares
         if not (MIN_MCAP_USD <= mcap <= MAX_MCAP_USD):
             excluded_outside_band += 1
+            per_periode[periode]["outside_band"] += 1
             continue
 
         ee = entry_exit_prices(ticker, sig_date)
         if ee is None:
             excluded_no_price += 1
+            per_periode[periode]["no_price"] += 1
             continue
         entry_date, entry_price, exit_date, exit_price = ee
         if entry_price <= 0:
             excluded_no_price += 1
+            per_periode[periode]["no_price"] += 1
             continue
+        per_periode[periode]["ok"] += 1
 
         raw_return = exit_price / entry_price - 1.0
         net_return = raw_return - COST_PCT_PER_TRADE
@@ -538,6 +559,7 @@ def build_signal_records(candidate_signals):
         "excluded_no_market_cap": excluded_no_mcap,
         "excluded_outside_mcap_band": excluded_outside_band,
         "excluded_no_price_data_survivorship": excluded_no_price,
+        "per_periode_diagnostik": per_periode,
     }
 
 
@@ -637,6 +659,12 @@ def main():
         print(f"Udeladt — INTET kursdata (OVERLEVELSESBIAS, resultatet er for optimistisk i dette omfang): "
               f"{exclusions['excluded_no_price_data_survivorship']}")
         print(f"Signaler med fuld markedsværdi+kursdata: {len(records)}")
+        print("  DIAGNOSTIK pr. periode (viser HVOR frafaldet sker, ændrer intet ved reglerne):")
+        for p_navn, p_stats in exclusions["per_periode_diagnostik"].items():
+            if p_stats["kandidater"] > 0:
+                print(f"    {p_navn}: {p_stats['kandidater']} kandidater -> "
+                      f"ingen markedsværdi={p_stats['no_mcap']}, uden for bånd={p_stats['outside_band']}, "
+                      f"intet kursdata={p_stats['no_price']}, OK={p_stats['ok']}")
 
         dev = records[(records["signal_date"] >= DEV_START) & (records["signal_date"] <= DEV_END)] if len(records) else records
         holdout = records[records["signal_date"] >= HOLDOUT_START] if len(records) else records
