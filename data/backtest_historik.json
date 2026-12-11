@@ -3526,8 +3526,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 1222.15,
     "score": 9.0,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 1087.12,
+    "afkast_30d": -11.05
   },
   {
     "id": 354,
@@ -3536,8 +3536,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 1432.29,
     "score": 8.9,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 1374.86,
+    "afkast_30d": -4.01
   },
   {
     "id": 355,
@@ -3546,8 +3546,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 465.23,
     "score": 8.7,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 472.32,
+    "afkast_30d": 1.52
   },
   {
     "id": 356,
@@ -3556,8 +3556,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 348.51,
     "score": 8.2,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 338.65,
+    "afkast_30d": -2.83
   },
   {
     "id": 357,
@@ -4126,6 +4126,46 @@
     "anbefaling": "HOLD",
     "pris_koeb": 77.35,
     "score": 8.0,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 414,
+    "ticker": "GE",
+    "dato": "2026-12-11",
+    "anbefaling": "KØB",
+    "pris_koeb": 346.19,
+    "score": 8.2,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 415,
+    "ticker": "DIS",
+    "dato": "2026-12-11",
+    "anbefaling": "HOLD",
+    "pris_koeb": 131.7,
+    "score": 8.7,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 416,
+    "ticker": "META",
+    "dato": "2026-12-11",
+    "anbefaling": "HOLD",
+    "pris_koeb": 687.34,
+    "score": 8.6,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 417,
+    "ticker": "REGN",
+    "dato": "2026-12-11",
+    "anbefaling": "HOLD",
+    "pris_koeb": 1041.1,
+    "score": 8.6,
     "pris_30d": null,
     "afkast_30d": null
   }
