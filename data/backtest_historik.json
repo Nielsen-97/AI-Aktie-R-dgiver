@@ -3566,8 +3566,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 959.41,
     "score": 8.8,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 1034.47,
+    "afkast_30d": 7.82
   },
   {
     "id": 358,
@@ -3576,8 +3576,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 162.7,
     "score": 8.7,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 162.87,
+    "afkast_30d": 0.1
   },
   {
     "id": 359,
@@ -3586,8 +3586,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 717.71,
     "score": 8.6,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 672.39,
+    "afkast_30d": -6.31
   },
   {
     "id": 360,
@@ -3596,8 +3596,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 153.77,
     "score": 8.5,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 138.49,
+    "afkast_30d": -9.94
   },
   {
     "id": 361,
@@ -3606,8 +3606,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 119.65,
     "score": 8.1,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 132.21,
+    "afkast_30d": 10.5
   },
   {
     "id": 362,
@@ -3616,8 +3616,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 405.13,
     "score": 8.2,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 339.82,
+    "afkast_30d": -16.12
   },
   {
     "id": 363,
@@ -3626,8 +3626,8 @@
     "anbefaling": "HOLD",
     "pris_koeb": 294.45,
     "score": 9.1,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 286.58,
+    "afkast_30d": -2.67
   },
   {
     "id": 364,
@@ -3636,8 +3636,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 312.48,
     "score": 7.9,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 261.85,
+    "afkast_30d": -16.2
   },
   {
     "id": 365,
@@ -4166,6 +4166,26 @@
     "anbefaling": "HOLD",
     "pris_koeb": 1041.1,
     "score": 8.6,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 418,
+    "ticker": "RTX",
+    "dato": "2026-12-14",
+    "anbefaling": "KØB",
+    "pris_koeb": 205.13,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 419,
+    "ticker": "META",
+    "dato": "2026-12-14",
+    "anbefaling": "HOLD",
+    "pris_koeb": 659.14,
+    "score": 8.5,
     "pris_30d": null,
     "afkast_30d": null
   }
