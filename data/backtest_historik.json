@@ -4198,5 +4198,25 @@
     "score": 8.4,
     "pris_30d": null,
     "afkast_30d": null
+  },
+  {
+    "id": 421,
+    "ticker": "TMO",
+    "dato": "2026-12-17",
+    "anbefaling": "KØB",
+    "pris_koeb": 698.45,
+    "score": 8.3,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 422,
+    "ticker": "META",
+    "dato": "2026-12-17",
+    "anbefaling": "HOLD",
+    "pris_koeb": 677.91,
+    "score": 8.1,
+    "pris_30d": null,
+    "afkast_30d": null
   }
 ]
