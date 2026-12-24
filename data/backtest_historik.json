@@ -3736,8 +3736,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 981.35,
     "score": 8.8,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 1043.34,
+    "afkast_30d": 6.32
   },
   {
     "id": 375,
@@ -3746,8 +3746,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 296.97,
     "score": 8.6,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 290.74,
+    "afkast_30d": -2.1
   },
   {
     "id": 376,
@@ -3756,8 +3756,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 185.98,
     "score": 8.4,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 185.48,
+    "afkast_30d": -0.27
   },
   {
     "id": 377,
@@ -3766,8 +3766,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 166.8,
     "score": 8.1,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 175.0,
+    "afkast_30d": 4.92
   },
   {
     "id": 378,
@@ -4256,6 +4256,46 @@
     "anbefaling": "HOLD",
     "pris_koeb": 703.8,
     "score": 8.1,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 427,
+    "ticker": "ABBV",
+    "dato": "2026-12-24",
+    "anbefaling": "KØB",
+    "pris_koeb": 290.74,
+    "score": 8.5,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 428,
+    "ticker": "EOG",
+    "dato": "2026-12-24",
+    "anbefaling": "KØB",
+    "pris_koeb": 146.37,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 429,
+    "ticker": "GE",
+    "dato": "2026-12-24",
+    "anbefaling": "KØB",
+    "pris_koeb": 356.07,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 430,
+    "ticker": "MMM",
+    "dato": "2026-12-24",
+    "anbefaling": "KØB",
+    "pris_koeb": 185.48,
+    "score": 8.4,
     "pris_30d": null,
     "afkast_30d": null
   }
