@@ -3776,8 +3776,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 415.99,
     "score": 8.4,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 447.41,
+    "afkast_30d": 7.55
   },
   {
     "id": 379,
@@ -3786,8 +3786,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 643.91,
     "score": 8.3,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 685.49,
+    "afkast_30d": 6.46
   },
   {
     "id": 380,
@@ -3796,8 +3796,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 1385.96,
     "score": 8.3,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 1349.81,
+    "afkast_30d": -2.61
   },
   {
     "id": 381,
@@ -3806,8 +3806,8 @@
     "anbefaling": "HOLD",
     "pris_koeb": 171.87,
     "score": 7.9,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 157.95,
+    "afkast_30d": -8.1
   },
   {
     "id": 382,
@@ -4296,6 +4296,56 @@
     "anbefaling": "KØB",
     "pris_koeb": 185.48,
     "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 431,
+    "ticker": "V",
+    "dato": "2026-12-25",
+    "anbefaling": "KØB",
+    "pris_koeb": 447.41,
+    "score": 8.7,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 432,
+    "ticker": "MA",
+    "dato": "2026-12-25",
+    "anbefaling": "KØB",
+    "pris_koeb": 685.49,
+    "score": 8.7,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 433,
+    "ticker": "META",
+    "dato": "2026-12-25",
+    "anbefaling": "KØB",
+    "pris_koeb": 736.89,
+    "score": 8.6,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 434,
+    "ticker": "HON",
+    "dato": "2026-12-25",
+    "anbefaling": "KØB",
+    "pris_koeb": 234.48,
+    "score": 8.5,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 435,
+    "ticker": "CMCSA",
+    "dato": "2026-12-25",
+    "anbefaling": "KØB",
+    "pris_koeb": 27.36,
+    "score": 8.5,
     "pris_30d": null,
     "afkast_30d": null
   }
