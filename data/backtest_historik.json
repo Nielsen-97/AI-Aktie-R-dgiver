@@ -3816,8 +3816,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 126.92,
     "score": 8.5,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 136.27,
+    "afkast_30d": 7.37
   },
   {
     "id": 383,
@@ -3826,8 +3826,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 473.33,
     "score": 8.3,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 476.44,
+    "afkast_30d": 0.66
   },
   {
     "id": 384,
@@ -3836,8 +3836,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 61.6,
     "score": 8.2,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 56.53,
+    "afkast_30d": -8.23
   },
   {
     "id": 385,
@@ -3846,8 +3846,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 1165.25,
     "score": 8.1,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 1142.03,
+    "afkast_30d": -1.99
   },
   {
     "id": 386,
@@ -3856,8 +3856,8 @@
     "anbefaling": "KØB",
     "pris_koeb": 357.33,
     "score": 7.9,
-    "pris_30d": null,
-    "afkast_30d": null
+    "pris_30d": 345.67,
+    "afkast_30d": -3.26
   },
   {
     "id": 387,
@@ -4345,6 +4345,46 @@
     "dato": "2026-12-25",
     "anbefaling": "KØB",
     "pris_koeb": 27.36,
+    "score": 8.5,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 436,
+    "ticker": "BLK",
+    "dato": "2026-12-28",
+    "anbefaling": "KØB",
+    "pris_koeb": 1142.03,
+    "score": 8.8,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 437,
+    "ticker": "PLTR",
+    "dato": "2026-12-28",
+    "anbefaling": "KØB",
+    "pris_koeb": 208.16,
+    "score": 8.7,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 438,
+    "ticker": "XOM",
+    "dato": "2026-12-28",
+    "anbefaling": "KØB",
+    "pris_koeb": 160.16,
+    "score": 8.5,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 439,
+    "ticker": "CVX",
+    "dato": "2026-12-28",
+    "anbefaling": "KØB",
+    "pris_koeb": 209.73,
     "score": 8.5,
     "pris_30d": null,
     "afkast_30d": null
