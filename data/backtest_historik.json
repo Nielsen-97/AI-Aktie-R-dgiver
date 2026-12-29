@@ -4388,5 +4388,55 @@
     "score": 8.5,
     "pris_30d": null,
     "afkast_30d": null
+  },
+  {
+    "id": 440,
+    "ticker": "COP",
+    "dato": "2026-12-29",
+    "anbefaling": "KØB",
+    "pris_koeb": 137.63,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 441,
+    "ticker": "RTX",
+    "dato": "2026-12-29",
+    "anbefaling": "KØB",
+    "pris_koeb": 210.25,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 442,
+    "ticker": "DIS",
+    "dato": "2026-12-29",
+    "anbefaling": "KØB",
+    "pris_koeb": 135.3,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 443,
+    "ticker": "TRYG.CO",
+    "dato": "2026-12-29",
+    "anbefaling": "KØB",
+    "pris_koeb": 174.6,
+    "score": 8.4,
+    "pris_30d": null,
+    "afkast_30d": null
+  },
+  {
+    "id": 444,
+    "ticker": "TMO",
+    "dato": "2026-12-29",
+    "anbefaling": "KØB",
+    "pris_koeb": 727.25,
+    "score": 8.3,
+    "pris_30d": null,
+    "afkast_30d": null
   }
 ]
